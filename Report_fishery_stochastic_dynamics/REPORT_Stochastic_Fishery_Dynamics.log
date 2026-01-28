@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.1.20)  27 JAN 2026 16:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.1.20)  28 JAN 2026 16:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -474,46 +474,121 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/cm-super/cm-super-ts1.enc}] [2] [3] [4] [5]
-<../plots/fig1_population_dynamics.png, id=240, 1004.3121pt x 354.123pt>
-File: ../plots/fig1_population_dynamics.png Graphic file (type png)
-<use ../plots/fig1_population_dynamics.png>
-Package pdftex.def Info: ../plots/fig1_population_dynamics.png  used on input l
-ine 302.
-(pdftex.def)             Requested size: 407.66833pt x 143.74863pt.
+<../plots/fig1_stochastic_vs_deterministic.png, id=244, 1004.7939pt x 364.9635p
+t>
+File: ../plots/fig1_stochastic_vs_deterministic.png Graphic file (type png)
+<use ../plots/fig1_stochastic_vs_deterministic.png>
+Package pdftex.def Info: ../plots/fig1_stochastic_vs_deterministic.png  used on
+ input line 302.
+(pdftex.def)             Requested size: 407.66833pt x 148.07114pt.
  [6]
-<../plots/fig2_fishery_scenarios.png, id=247, 1004.3121pt x 715.2321pt>
-File: ../plots/fig2_fishery_scenarios.png Graphic file (type png)
-<use ../plots/fig2_fishery_scenarios.png>
-Package pdftex.def Info: ../plots/fig2_fishery_scenarios.png  used on input lin
-e 323.
-(pdftex.def)             Requested size: 407.66833pt x 290.33315pt.
- [7 <../plots/fig1_population_dynamics.png>] [8 <../plots/fig2_fishery_scenario
-s.png>]
-<../plots/fig3_comprehensive_analysis.png, id=262, 1284.4788pt x 859.7721pt>
-File: ../plots/fig3_comprehensive_analysis.png Graphic file (type png)
-<use ../plots/fig3_comprehensive_analysis.png>
-Package pdftex.def Info: ../plots/fig3_comprehensive_analysis.png  used on inpu
-t line 375.
-(pdftex.def)             Requested size: 452.9679pt x 303.19434pt.
- [9] [10 <../plots/fig3_comprehensive_analysis.png>] [11] [12] [13] [14] [15] [
-16] [17]
-(./REPORT_Stochastic_Fishery_Dynamics.aux)
+<../plots/fig2_extended_5000days.png, id=250, 1004.7939pt x 722.9409pt>
+File: ../plots/fig2_extended_5000days.png Graphic file (type png)
+<use ../plots/fig2_extended_5000days.png>
+Package pdftex.def Info: ../plots/fig2_extended_5000days.png  used on input lin
+e 322.
+(pdftex.def)             Requested size: 407.66833pt x 293.30792pt.
+ [7 <../plots/fig1_stochastic_vs_deterministic.png>]
+<../plots/fig3_revised_bifurcation_analysis.png, id=258, 1005.0348pt x 722.9409
+pt>
+File: ../plots/fig3_revised_bifurcation_analysis.png Graphic file (type png)
+<use ../plots/fig3_revised_bifurcation_analysis.png>
+Package pdftex.def Info: ../plots/fig3_revised_bifurcation_analysis.png  used o
+n input line 342.
+(pdftex.def)             Requested size: 407.66833pt x 293.24173pt.
+ [8 <../plots/fig2_extended_5000days.png>]
+<../plots/fig3b_detail_e150_precision.png, id=265, 715.473pt x 426.393pt>
+File: ../plots/fig3b_detail_e150_precision.png Graphic file (type png)
+<use ../plots/fig3b_detail_e150_precision.png>
+Package pdftex.def Info: ../plots/fig3b_detail_e150_precision.png  used on inpu
+t line 363.
+(pdftex.def)             Requested size: 362.37569pt x 215.96112pt.
+ [9 <../plots/fig3_revised_bifurcation_analysis.png>]
+Overfull \hbox (0.83983pt too wide) in paragraph at lines 379--379
+[]\OT1/cmr/bx/n/14.4 Experiment 5: Adap-tive Op-ti-miza-tion Grid Search (50 Co
+n-
+ []
+
+<../plots/fig7_adaptive_optimization_surface.png, id=272, 968.1771pt x 722.9409
+pt>
+File: ../plots/fig7_adaptive_optimization_surface.png Graphic file (type png)
+<use ../plots/fig7_adaptive_optimization_surface.png>
+Package pdftex.def Info: ../plots/fig7_adaptive_optimization_surface.png  used 
+on input line 383.
+(pdftex.def)             Requested size: 407.66833pt x 304.40529pt.
+[10 <../plots/fig3b_detail_e150_precision.png>]
+
+! LaTeX Error: \begin{document} ended by \end{itemize}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.398 ...ng-term ecosystem viability.\end{itemize}
+                                                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Extra \endgroup.
+<recently read> \endgroup 
+                          
+l.398 ...ng-term ecosystem viability.\end{itemize}
+                                                  
+Things are pretty mixed up, but I think the worst is over.
+
+[11 <../plots/fig7_adaptive_optimization_surface.png>]
+<../plots/fig4_sensitivity_analysis.png, id=285, 1149.3339pt x 357.9774pt>
+File: ../plots/fig4_sensitivity_analysis.png Graphic file (type png)
+<use ../plots/fig4_sensitivity_analysis.png>
+Package pdftex.def Info: ../plots/fig4_sensitivity_analysis.png  used on input 
+line 427.
+(pdftex.def)             Requested size: 407.66833pt x 126.97635pt.
+ [12 <../plots/fig4_sensitivity_analysis.png>]
+<../plots/fig5_observation_noise_robustness.png, id=293, 860.013pt x 498.663pt>
+
+File: ../plots/fig5_observation_noise_robustness.png Graphic file (type png)
+<use ../plots/fig5_observation_noise_robustness.png>
+Package pdftex.def Info: ../plots/fig5_observation_noise_robustness.png  used o
+n input line 447.
+(pdftex.def)             Requested size: 407.66833pt x 236.3804pt.
+ [13 <../plots/fig5_observation_noise_robustness.png>]
+<../plots/fig6_gompertz_vs_logistic_comparison.png, id=301, 1004.7939pt x 722.4
+591pt>
+File: ../plots/fig6_gompertz_vs_logistic_comparison.png Graphic file (type png)
+
+<use ../plots/fig6_gompertz_vs_logistic_comparison.png>
+Package pdftex.def Info: ../plots/fig6_gompertz_vs_logistic_comparison.png  use
+d on input line 468.
+(pdftex.def)             Requested size: 407.66833pt x 293.11246pt.
+
+Overfull \hbox (4.99509pt too wide) in paragraph at lines 473--474
+\OT1/cmr/bx/n/12 Finding 8.1: \OT1/cmr/m/n/12 The Gom-pertz model ex-hibits a H
+IGHER bi-fur-ca-tion thresh-old ($\OML/cmm/m/it/12 E[] >
+ []
+
+[14 <../plots/fig6_gompertz_vs_logistic_comparison.png>]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 486.
+
+[15] [16] [17] [18] [19] [20] (./REPORT_Stochastic_Fishery_Dynamics.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `REPORT_Stochastic_Fishery_Dynamics.out' has 
 not changed.
-(rerunfilecheck)             Checksum: 486EDA0D8B2847FE0E4444EFAEC0EB99;10056.
+(rerunfilecheck)             Checksum: 50BB4FE5E563EE5BB16269CD27CD0A1A;11890.
  ) 
 Here is how much of TeX's memory you used:
- 12435 strings out of 474222
- 194554 string characters out of 5748733
- 1936975 words of memory out of 5000000
- 34398 multiletter control sequences out of 15000+600000
+ 12483 strings out of 474222
+ 196542 string characters out of 5748733
+ 1935975 words of memory out of 5000000
+ 34438 multiletter control sequences out of 15000+600000
  568811 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,10n,79p,1234b,567s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,10n,79p,1234b,562s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texl
@@ -531,11 +606,11 @@ xlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pfb></usr/share/texmf/fonts/ty
 pe1/public/cm-super/sfrm1095.pfb></usr/share/texmf/fonts/type1/public/cm-super/
 sfrm1200.pfb>
-Output written on REPORT_Stochastic_Fishery_Dynamics.pdf (17 pages, 2764893 byt
+Output written on REPORT_Stochastic_Fishery_Dynamics.pdf (20 pages, 3664630 byt
 es).
 PDF statistics:
- 475 PDF objects out of 1000 (max. 8388607)
- 409 compressed objects within 5 object streams
- 146 named destinations out of 1000 (max. 500000)
- 368 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 505 PDF objects out of 1000 (max. 8388607)
+ 426 compressed objects within 5 object streams
+ 154 named destinations out of 1000 (max. 500000)
+ 401 words of extra memory for PDF output out of 10000 (max. 10000000)
 
