@@ -1,0 +1,12 @@
+parameter,value,bifurcation_center,note
+r,0.2,100,Growth rate sensitivity
+r,0.3,290,Growth rate sensitivity
+r,0.4,100,Growth rate sensitivity
+r,0.5,100,Growth rate sensitivity
+sigma,0.1,290,Noise intensity sensitivity
+sigma,0.15,280,Noise intensity sensitivity
+sigma,0.2,280,Noise intensity sensitivity
+sigma,0.25,250,Noise intensity sensitivity
+K,15000.0,280,Carrying capacity sensitivity
+K,20000.0,290,Carrying capacity sensitivity
+K,25000.0,290,Carrying capacity sensitivity
