@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb, graphicx, hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{Stochastic Modeling in Population Dynamics and Fisheries\\
+\large Based on Braumann (2019), Sections 12.3 \& 12.4}
+\author{Andrei Iușan}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+This document outlines the mathematical models and reasoning for simulating population dynamics and fishery management under environmental stochasticity. The models are derived from Braumann's \textit{Introduction to Stochastic Differential Equations} (2019). We move beyond deterministic Ordinary Differential Equations (ODEs) to Stochastic Differential Equations (SDEs) to account for random environmental fluctuations (noise) that affect growth and survival rates.
+
+\section{Part 1: Population Dynamics (Section 12.3)}
+We compare two fundamental models of density-dependent growth under environmental noise. In these models, $X(t)$ represents the population size (or biomass) at time $t$.
+
+\subsection{The Stochastic Logistic Model}
+The Logistic model assumes the per-capita growth rate decreases linearly as the population approaches the carrying capacity $K$. The SDE formulation is:
+\begin{equation}
+    dX(t) = r X(t) \left(1 - \frac{X(t)}{K}\right) dt + \sigma X(t) dW(t)
+\end{equation}
+where:
+\begin{itemize}
+    \item $r$ is the intrinsic growth rate.
+    \item $K$ is the carrying capacity.
+    \item $\sigma$ measures the intensity of environmental noise.
+    \item $dW(t)$ is the increment of a standard Wiener process (Brownian motion).
+\end{itemize}
+
+\subsection{The Stochastic Gompertz Model}
+The Gompertz model assumes a logarithmic decrease in growth rate. It is often used for tumor growth or specific biological populations. The SDE is:
+\begin{equation}
+    dX(t) = r X(t) \ln\left(\frac{K}{X(t)}\right) dt + \sigma X(t) dW(t)
+\end{equation}
+\textbf{Comparison Logic:} We will simulate both to observe differences in convergence speed and volatility near equilibrium. The Gompertz model typically exhibits asymmetric growth compared to the Logistic model.
+
+\section{Part 2: Fisheries Management (Section 12.4)}
+We introduce harvesting, $H(t)$, representing the removal of biomass. The general equation becomes:
+\begin{equation}
+    dX(t) = \left[ r X(t) \left(1 - \frac{X(t)}{K}\right) - H(t) \right] dt + \sigma X(t) dW(t)
+\end{equation}
+
+\subsection{Harvesting Strategies}
+\begin{enumerate}
+    \item \textbf{Constant Effort Policy ($H_t = q E X_t$):} 
+    Fishing effort $E$ (e.g., number of boat-days) is kept constant. The catch is proportional to abundance. 
+    \begin{itemize}
+        \item \textit{Pros:} Sustainable. If stock drops, catch drops naturally, preventing extinction.
+        \item \textit{Cons:} Variable yield makes revenue unpredictable.
+    \end{itemize}
+    
+    \item \textbf{Constant Quota Policy ($H_t = C$):}
+    A fixed amount $C$ is harvested regardless of stock size.
+    \begin{itemize}
+        \item \textit{Pros:} Stable supply for the market.
+        \item \textit{Cons:} High risk of extinction if $X(t)$ drops below a critical level due to stochastic fluctuations.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Economic Model: Profit and Cash Flow}
+To simulate a "real-world" fishery startup, we model Profit $\Pi(t)$ as:
+\begin{equation}
+    \Pi(t) = \text{Revenue}(t) - \text{Total Cost}(t)
+\end{equation}
+
+\textbf{Revenue:} $R(t) = p \cdot H(t)$, where $p$ is the price per unit biomass.
+
+\textbf{Costs:}
+We distinguish between fixed and variable costs:
+\begin{equation}
+    \text{Total Cost}(t) = C_{\text{fixed}} + C_{\text{variable}}(t)
+\end{equation}
+\begin{itemize}
+    \item $C_{\text{fixed}}$: Mortgage, loan repayment for building the fishery, insurance, salaries (base).
+    \item $C_{\text{variable}}$: Fuel, bait, materials, maintenance. This is proportional to the \textit{Effort} exerted.
+\end{itemize}
+
+\textbf{Critical Dynamic:}
+For \textbf{Constant Effort}, Variable Cost is constant ($c_v \cdot E$).
+For \textbf{Constant Quota}, Effort must increase when stock is low to maintain the catch ($E_{req} = \frac{C}{q X(t)}$). This leads to spiraling costs when the population is depleted, potentially turning cash flow negative even if yield is maintained.
+
+\end{document}

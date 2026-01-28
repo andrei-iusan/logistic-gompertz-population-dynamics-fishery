@@ -1,0 +1,43 @@
+Review of Stochastic Population Dynamics paper.
+This file contains sections that need to be addressed further. Below is a list of proposed changes, with section title followed by commentaries to that section.
+
+Abstract:
+The abstract might need to change after implementing proposed changes. Specifically, pay attention to results reported: E*, MSY; you might consider reporting the formulas and not the numbers. 
+If the adaptive management is changed, consider updating that change here as well.
+
+2.1.2 The Stochastic Gompertz Model
+After the presentation of the two models there is this phrase: "The Gompertz model is often used for populations with strong density dependence at low population sizes, providing asymmetric dynamics compared to the logistic model." Search the literature and provide citations on where the logistic or the Gompertz model has been used for stochastic modeling of population dynamics and provide examples on where one model might be better suited than the other. If there are references about fish population being modeled better by one of the models, use that for the remaining analysis.
+
+2.2.4 Economic Model
+In the Cumulative Cashflow formula: replace -50000 with a variable, initial investment. Emphasize formulas and findings with variables and use numbers only at the end as a simulation experiment/example.
+
+3.1.3 Experiment 3
+Needs refining, see experiment results. This yields inconclusive results.
+
+3.1.5 Experiment 5
+Experiment with different thresholds and different values of E as to maximize profit. Is there a *best* adaptive strategy to maximize profits in the long run? Obviously, if exploitation is too aggresive, one needs to reduce exploitation to allow the population to recover. By how much to reduce and for how long such as to maximize profit in the long run? Hint: Use equilibrium analysis as a guide to find the optimal policy
+
+4.1 results
+Which model is better suited for fish population modeling? See note on section 2.1.2. Make that comment here.
+
+4.2 Experiment 2
+The plot is not conclusive. Use Figure 3.e here. That plot shows population dynamics under different values of harvest effort, including high values of effort that lead to population crash.
+
+4.3 Experiment 3
+No conclusion! Do not include this in the current statement! Refine experiment.
+
+4.4 Experiment 4
+The core analysis. Good findings, however: Collapse risk gradually increasing 10-40% in the range E= 105-270 is not visivle on Figure 3.b - there appears the Collapse risk to exist for E>250, increasing sharply. Good finding btw, but ensure the findings are backed by the simulation and the plots reflect this. 
+The insights and findings section: Make a note that the numbers are just an example to run the simulation. Emphasize findings in formulas whenever possible.
+
+4.5.1 Stochastic Bifurcation
+Very good finding of the bifurcation phenomenon, but replace numbers with variables if possible in the Collapse Risk formula.
+
+4.5.2 Why Stochasticity matters
+90% is too high here. Keep the reasoning, but use numbers from the simulation to explain the reasoning, use a catch size that Collapses the population over a long run if the harvest is kept at a high level.
+
+4.6 Practical implications
+Use variables as findings, numbers as example.
+
+Acknowledgements
+delete the phrase: "We thank the computational environment (Python/NumPy/Jupyter) for enabling efficient Monte Carlo simulation." We do not thank Python for existing.
