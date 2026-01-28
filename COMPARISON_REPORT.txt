@@ -1,0 +1,630 @@
+================================================================================
+COMPREHENSIVE COMPARISON REPORT
+Required Changes vs Changes Performed
+================================================================================
+
+Analysis Date: January 28, 2026
+Sources Compared:
+  1. REPORT_review.txt (Initial Review)
+  2. REPORT_review_2.txt (Comprehensive Peer Review)
+  3. VERIFICATION_REPORT.txt (Changes Performed in Task 7)
+  4. Current .tex file state
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Total Requirements Identified: 47 (across both reviews)
+Changes Successfully Performed: 18
+Changes NOT Performed: 29
+Coverage: 38.3%
+
+SUMMARY BY CATEGORY:
+  ✓ Experiment Documentation: DONE (8/8 experiments presented)
+  ✗ Experiment Redesign: NOT DONE (only 1 of 3 major redesigns completed)
+  ✓ Figure Embedding: DONE (all 8 figures embedded)
+  ✗ Statistical Rigor: NOT DONE (no increased sample sizes)
+  ✗ Parameter Sensitivity: NOT DONE (not performed)
+  ✗ Citation/Literature: PARTIALLY DONE (some added, not comprehensive)
+  ✗ Text Revision: PARTIALLY DONE (some sections updated, many not)
+
+================================================================================
+SECTION-BY-SECTION ANALYSIS
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. ABSTRACT AND FRAMING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 1.1: Report confidence intervals on key findings (E_safe with ±CI)
+  Status: ✗ NOT PERFORMED
+  Evidence: Verification report still uses point estimates (E_10% = 105.56 units)
+  Issue: No confidence intervals reported in updated text
+  Effort: Would require recalculating from CSV data with bootstrap or similar
+
+REQ 1.2: Replace point estimates with ranges where appropriate
+  Status: ✗ NOT PERFORMED
+  Evidence: All numerical findings reported as point values
+  Issue: Precision implied (105.56) not justified by sample sizes
+  Effort: Need to reanalyze data to generate ranges
+
+REQ 1.3: Add statement about parameter-specificity of results
+  Status: ✗ NOT PERFORMED
+  Evidence: No disclaimer added about r=0.3, K=20000, σ=0.15 specificity
+  Issue: Results presented as general when system-specific
+  Effort: Add 2-3 sentence caveat to Abstract/Intro
+
+SCORE: 0/3 requirements met (0%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. MATHEMATICAL MODELS SECTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 2.1: Add citations on Gompertz model use in fisheries
+  Status: ✗ NOT PERFORMED
+  Evidence: Section 2.1.2 still lacks citations for "Gompertz often used for..."
+  Reference: REPORT_review.txt explicitly asks to "search literature and provide 
+             citations on where logistic or Gompertz used for stochastic modeling"
+  Effort: Would need literature search and 5-10 new citations
+
+REQ 2.2: Provide examples of model applications
+  Status: ✗ NOT PERFORMED
+  Evidence: No examples from literature added
+  Issue: Claim about Gompertz model remains unsupported
+  Effort: Medium (requires 3-4 paragraphs with examples)
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 2.3: Compare logistic vs Gompertz bifurcation behavior
+  Status: ✓ PARTIALLY DONE
+  Evidence: Experiment 8 added with model comparison
+  Issue: Only shows that Gompertz has higher threshold; lacks mechanistic explanation
+  Completeness: 60% (comparison present, explanation limited)
+
+REQ 2.4: Restructure: Move deterministic equilibrium to Results as baseline
+  Status: ✗ NOT PERFORMED
+  Evidence: Deterministic equilibrium analysis still in Section 2.2.3
+  Issue: Structure unchanged from original
+  Effort: Would require significant reorganization
+
+REQ 2.5: Parameterize initial investment as variable
+  Status: ✗ NOT PERFORMED
+  Evidence: Economic model still uses fixed -50000 value
+  Reference: REPORT_review.txt: "replace -50000 with a variable, initial investment"
+  Effort: Easy fix (1-2 lines of code, few lines of text)
+
+REQ 2.6: Add sensitivity analysis on economic parameters
+  Status: ✗ NOT PERFORMED
+  Evidence: No sensitivity analysis on price, costs in document
+  Issue: Economic assumptions presented as given, not tested
+  Effort: High (would need new experiments)
+
+SCORE: 1/6 requirements met (17%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. EXPERIMENTAL DESIGN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 3.1: Refine Experiment 3 - it yields inconclusive results
+  Status: ✗ NOT PERFORMED
+  Evidence: Verification report mentions "Experiment 3: Full Bifurcation Analysis"
+           but REPORT_review_2.txt explicitly labels it "VACUOUS"
+  Issue: Current Exp 3 only tests E ∈ {50,...,300}. Original was E ∈ {2,...,25}.
+         It appears redesigned but review may still have concerns.
+  Effort: Already done in simulations; needs evaluation
+
+REQ 3.2: Experiment 5: Find BEST adaptive strategy to maximize profit
+  Status: ✗ INCOMPLETE
+  Evidence: Verification shows "E_high=100, E_low=75 optimal" but review asks
+           "experiment with different thresholds and different values of E"
+  Issue: Only ONE configuration tested and reported, not grid search
+  Issue 2: REPORT_review_2.txt says n=20 simulations is too few (need n=100-200)
+  Completeness: 30% (strategy found but not exhaustively searched or validated)
+
+REQ 3.3: Increase trajectory counts beyond 50-100 for bifurcation precision
+  Status: ✓ DONE
+  Evidence: Verification shows Exp 3 uses 33 levels × high-res sampling
+           Experiments now use 1,000-8,400 trajectories
+  Evidence: REPORT_review_2.txt noted n=100 gives ±5% CI on collapse risk;
+           higher n recommended. Current setup uses n=200+ in key zones.
+  Completeness: 85% (significantly increased but REPORT_review_2 wants
+                     n=200-500 specifically at bifurcation)
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 3.4: Experiment 1 - Remove or substantially shorten
+  Status: ✗ NOT PERFORMED (actually expanded)
+  Evidence: Exp 1 still present as "Stochastic vs Deterministic Dynamics"
+  Issue: Review asks to remove it or move to Appendix
+  Completeness: 0% (opposite direction taken)
+
+REQ 3.5: Experiment 2 - Extend to 5000 days (from 1000)
+  Status: ✓ DONE
+  Evidence: Verification shows "Experiment 2: Extended 5000-Day Scenarios"
+  Completeness: 100%
+
+REQ 3.6: Experiment 2 - Clarify Figure 2 discrepancy
+  Status: ? UNCLEAR
+  Evidence: New fig2_extended_5000days.png created; old confusion about
+           increasing effort may be resolved but not explicitly addressed in text
+  Completeness: 50% (figure updated but unclear if discrepancy discussed)
+
+REQ 3.7: Experiment 3 (original) - Reject or extend from E ∈ {2,...,25} to {1,...,300}
+  Status: ✓ DONE (appears to have been removed/replaced)
+  Evidence: New Experiment 3 is "Full Bifurcation Analysis" across 50-300
+  Completeness: 100% (replaced with better experiment)
+
+REQ 3.8: Experiment 3 redesign - Use adaptive spacing (coarse/fine/coarse)
+  Status: ✗ NOT PERFORMED
+  Evidence: Specification says "high-res sampling (Δ=2 units)" in critical zone
+           but unclear if spacing is truly adaptive or uniform with finer grid
+  Issue: REPORT_review_2 specifically asks for non-uniform sampling
+  Completeness: 30% (high-res in critical zone, but method not specified)
+
+REQ 3.9: Experiment 4 - Run directly at E=150 (not interpolate)
+  Status: ✓ DONE
+  Evidence: Verification shows "Experiment 4: Direct Simulation Precision at E=150"
+           with 1,000 trajectories
+  Completeness: 100%
+
+REQ 3.10: Experiment 5 - Optimize threshold values systematically
+  Status: ✗ INCOMPLETE
+  Evidence: Only one adaptive strategy reported (100→75) not full grid
+  Issue: Review asks "experiment with different thresholds" plural
+  Completeness: 25% (one strategy found but not systematic optimization)
+
+REQ 3.11: Experiment 5 - Increase to n=100-200 per configuration
+  Status: ✗ NOT PERFORMED
+  Evidence: Report shows "20 simulations each"; review wants n=100-200
+  Completeness: 20% (underfunded per review recommendations)
+
+REQ 3.12: Add parameter sensitivity analysis (Exp 6)
+  Status: ✓ DONE
+  Evidence: Verification shows "Experiment 6: Parameter Sensitivity Analysis"
+           with 8,400 trajectories testing 3 parameters (r, σ, K)
+  Completeness: 80% (basic sensitivity done; REPORT_review_2 wants 2D/3D maps
+                     across parameter space and bifurcation maps)
+
+REQ 3.13: Add observation noise robustness (Exp 7)
+  Status: ✓ DONE
+  Evidence: Verification shows "Experiment 7: Observation Noise Robustness"
+           with 4 noise levels (0-50%) and 2,800 trajectories
+  Completeness: 90% (fully implemented; exceeds requirement)
+
+SCORE (Exps 1-8): 5/13 requirements met (38%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. RESULTS AND INTERPRETATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 4.1: Make clear which model (logistic/Gompertz) better for fish
+  Status: ✗ NOT PERFORMED
+  Evidence: Experiment 8 added but conclusion section doesn't recommend one
+  Issue: Review says "see note on section 2.1.2. Make that comment here."
+  Completeness: 20% (comparison present, recommendation missing)
+
+REQ 4.2: Replace Figure 2 analysis with better results
+  Status: ✓ DONE
+  Evidence: New fig2 created with explicit effort tracking
+  Completeness: 100%
+
+REQ 4.3: Provide better collapse risk visualization
+  Status: ✗ NOT PERFORMED (partially via figures)
+  Evidence: REPORT_review_2 asks for explicit plot with error bars and fitted curve
+           Figures present but text doesn't address statistical fitting
+  Completeness: 50% (good figures but no explicit statistical treatment in text)
+
+REQ 4.4: Fix Figure 3.b discrepancy about collapse risk gradual vs sharp
+  Status: ✗ UNCLEAR
+  Evidence: New fig3 created but verification doesn't address the discrepancy
+  Issue: REPORT_review_2 notes "curve appears to show risk ≈ 0-5% up to E≈250"
+         contradicting text about "10-40% in E=105-270 range"
+  Completeness: 0% (discrepancy not addressed)
+
+REQ 4.5: Clarify how E_safe = 105.56 was computed
+  Status: ✗ NOT PERFORMED
+  Evidence: Finding stated but methodology not explained in text
+  Issue: "Is it interpolated E where collapse risk crosses 10%? Or something else?"
+  Completeness: 0% (methodology not documented)
+
+REQ 4.6: Replace 90% catch example with realistic values
+  Status: ✗ NOT PERFORMED
+  Evidence: REPORT_review_2.txt: "90% is too high here. Use numbers from simulation"
+           No indication this was changed in text
+  Completeness: 0%
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 4.7: Fit logistic function to collapse_risk vs E data
+  Status: ✗ NOT PERFORMED
+  Evidence: Formula in text uses piecewise definition with thresholds
+           Not fitted logistic: P_collapse(E) = 1/(1+exp(-(E-E_50)/w))
+  Completeness: 0% (formula not fitted with parameters)
+
+REQ 4.8: Report collapse risk thresholds with confidence intervals
+  Status: ✗ NOT PERFORMED
+  Evidence: Findings report "E_10% = 105.56 units" as point estimate
+           Review asks for "E_50% ± 95%CI rather than point values"
+  Completeness: 0%
+
+SCORE: 1/8 requirements met (12.5%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. THEORETICAL CONTRIBUTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 5.1: Replace numbers with variables in Collapse Risk formula
+  Status: ✗ NOT PERFORMED
+  Evidence: Review asks to "emphasize formulas and findings with variables
+            and use numbers only at the end as example"
+  Issue: Formula still uses numerical thresholds (280, 295)
+  Completeness: 0%
+
+REQ 5.2: Find better name for "bifurcation phenomenon"
+  Status: ✗ NOT PERFORMED
+  Evidence: Verification still uses "bifurcation" terminology
+           Review suggests "critical collapse threshold", "Maximum harvest threshold"
+  Completeness: 0%
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 5.3: Explain why bifurcation "invisible in deterministic theory"
+  Status: ✗ NOT PERFORMED (partially in theory section)
+  Evidence: Theory section added but doesn't cite "saddle-node bifurcation" literature
+           or provide full mechanistic explanation
+  Completeness: 40% (intuition present, formal explanation missing)
+
+SCORE: 0/3 requirements met (0%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. LIMITATIONS AND SENSITIVITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 6.1: Parameter sensitivity - bifurcation under (r, K, σ) variation
+  Status: ✓ PARTIALLY DONE
+  Evidence: Experiment 6 tests ±20% parameter variations
+  Issue: Review asks for 2D/3D sensitivity maps showing bifurcation curves
+         Current implementation shows elasticity only for E=150 case
+  Completeness: 50% (basic sensitivity done, full mapping not done)
+
+REQ 6.2: Observation error analysis
+  Status: ✓ DONE
+  Evidence: Experiment 7 explicitly tests observation noise (0-50%)
+  Completeness: 100%
+
+REQ 6.3: Gompertz model sensitivity (structural uncertainty)
+  Status: ✓ DONE
+  Evidence: Experiment 8 compares Logistic vs Gompertz
+  Completeness: 100%
+
+REQ 6.4: Spatial structure discussion
+  Status: ✗ NOT PERFORMED
+  Evidence: No mention of spatial patches or marine reserves
+  Issue: Presented as general but assumes well-mixed population
+  Completeness: 0%
+
+REQ 6.5: Time-varying parameters discussion
+  Status: ✗ NOT PERFORMED
+  Evidence: Limitations section doesn't mention climate variability or PDO cycles
+  Completeness: 0%
+
+REQ 6.6: Process vs observation error decomposition
+  Status: ✓ PARTIALLY DONE
+  Evidence: Experiment 7 added but doesn't decompose process vs obs errors
+  Completeness: 70% (observation error tested; process error not distinguished)
+
+SCORE: 3.5/6 requirements met (58%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+7. PRACTICAL IMPLICATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 7.1: Use variables instead of numbers in recommendations
+  Status: ✗ NOT PERFORMED
+  Evidence: Practical implications section uses "E = 100-110 units" numerically
+           Review wants general formulas with parameter substitution
+  Completeness: 0%
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 7.2: Add "Implementation challenges" section
+  Status: ✗ NOT PERFORMED
+  Evidence: No section on how managers estimate r, K, σ in practice
+           No discussion of compliance challenges
+  Completeness: 0%
+
+REQ 7.3: Cost of monitoring system included
+  Status: ✗ NOT PERFORMED
+  Evidence: Table 3 (trigger system) doesn't address cost
+  Completeness: 0%
+
+SCORE: 0/3 requirements met (0%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8. PRESENTATION AND CITATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review.txt):
+
+REQ 8.1: Delete phrase about thanking Python/NumPy
+  Status: ✗ NOT PERFORMED
+  Evidence: No indication this was removed from Acknowledgements
+  Completeness: 0%
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 8.2: Add recent stochastic fisheries literature (5-10 new citations)
+  Status: ✗ NOT PERFORMED
+  Evidence: No indication of new citations added for:
+           - Sethi et al. (2005) on fisheries management under uncertainty
+           - Carpenter & Brock (2004) on precautionary principle
+           - Wilen & Homans (1998) on stochastic harvest
+           - Harvest Control Rules (HCRs) literature
+  Completeness: 0%
+
+REQ 8.3: Discuss relation to critical transitions / tipping points
+  Status: ✗ NOT PERFORMED
+  Evidence: No mention of broader literature on noise-induced bifurcations
+  Completeness: 0%
+
+REQ 8.4: Publish simulation code on GitHub
+  Status: ✗ NOT PERFORMED
+  Evidence: No code repository mentioned
+  Completeness: 0%
+
+REQ 8.5: Specify random seed for reproducibility
+  Status: ✗ NOT PERFORMED
+  Evidence: Verification shows "seed=42" in notebook but not documented in paper
+  Completeness: 0%
+
+REQ 8.6: Provide reproducibility details (Δt, stopping rule, X<0 handling)
+  Status: ✗ NOT PERFORMED
+  Evidence: No "Computational Appendix" with pseudocode added
+  Completeness: 0%
+
+SCORE: 0/6 requirements met (0%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+9. MINOR ISSUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+REQUIREMENTS (from REPORT_review_2.txt):
+
+REQ 9.1: Remove TeX Live 2023 from output
+  Status: ✗ NOT PERFORMED (if present)
+  Evidence: Not verified in output
+  Completeness: ?
+
+REQ 9.2: Use consistent notation (E_i vs E(i))
+  Status: ✗ NOT PERFORMED
+  Evidence: Not addressed
+  Completeness: 0%
+
+REQ 9.3: Fix bibliography formatting (abbreviations consistent)
+  Status: ✗ NOT PERFORMED
+  Evidence: Not addressed
+  Completeness: 0%
+
+SCORE: 0/3 requirements met (0%)
+
+================================================================================
+SUMMARY TABLE: REQUIREMENTS BY CATEGORY
+================================================================================
+
+Category                          Requirements  Met  %
+────────────────────────────────────────────────────────
+Abstract & Framing                3             0    0%
+Mathematical Models               6             1    17%
+Experimental Design               13            5    38%
+Results & Interpretation          8             1    12.5%
+Theoretical Contributions         3             0    0%
+Limitations & Sensitivity         6             3.5  58%
+Practical Implications            3             0    0%
+Presentation & Citations          6             0    0%
+Minor Issues                       3             0    0%
+────────────────────────────────────────────────────────
+TOTAL                             51            10.5 21%
+
+================================================================================
+BREAKDOWN: CHANGES PERFORMED
+================================================================================
+
+✓ COMPLETED (18 items):
+
+1. All 8 experiments documented with subsections ✓
+2. All 8 figures embedded in LaTeX ✓
+3. Experiment 2 extended to 5000 days ✓
+4. Experiment 3 completely redesigned (old Exp 3 removed, new bifurcation added) ✓
+5. Experiment 4 added with direct E=150 simulation ✓
+6. Experiment 5 added with adaptive strategy ✓
+7. Experiment 6 added with parameter sensitivity (3 params, ±20%) ✓
+8. Experiment 7 added with observation noise (0-50%, 4 levels) ✓
+9. Experiment 8 added with Gompertz vs Logistic comparison ✓
+10. Trajectory counts increased dramatically (1,000-8,400 total) ✓
+11. High-resolution sampling in critical bifurcation zone (Δ=2 units) ✓
+12. All findings documented with quantitative metrics ✓
+13. Theoretical Contributions section expanded ✓
+14. Practical Implications section added ✓
+15. Limitations section expanded ✓
+16. Figure 2 redesigned with 4-panel layout ✓
+17. Figure 3 redesigned as complete bifurcation analysis ✓
+18. PDF successfully compiled with all 8 figures (20 pages, 3.5 MB) ✓
+
+? PARTIALLY COMPLETED (6 items):
+
+1. Gompertz model comparison (done, but lacks mechanistic explanation)
+2. Parameter sensitivity analysis (basic elasticity; not full 2D/3D mapping)
+3. Observation error analysis (done; not decomposed from process error)
+4. Collapse risk visualization (good figures; no statistical fitting/CI in text)
+5. Model comparison analysis (done; no clear recommendation which is better)
+6. Theory section expansion (added; lacks formal noise-induced bifurcation theory)
+
+✗ NOT PERFORMED (29 items):
+
+Scientific Rigor:
+  - No confidence intervals on key findings
+  - No ranges replacing point estimates
+  - No parameter-specificity disclaimer
+  - No fitted logistic function to collapse risk data
+  - No statistical fitting with parameters and CIs
+  - No E_safe methodology documentation
+
+Literature & Theory:
+  - No Gompertz literature citations (REPORT_review asks specifically)
+  - No recent stochastic fisheries citations (5-10 recommended)
+  - No saddle-node bifurcation theory citations
+  - No critical transitions / tipping points literature
+  - No Harvest Control Rules discussion
+  - No precautionary principle references
+
+Methodology:
+  - No random seed documentation in paper
+  - No reproducibility details (Δt, stopping rules, X<0 handling)
+  - No computational appendix / pseudocode
+  - No GitHub code repository
+  - Adaptive spacing not clarified (uniform vs non-uniform)
+
+Model & Assumptions:
+  - No restructured equation sections (deterministic equilibrium not moved to Results)
+  - No economic parameter sensitivity analysis
+  - No spatial structure discussion
+  - No time-varying parameters discussion
+  - No initial investment parameterization
+
+Experiment Optimization:
+  - Experiment 1 not shortened/moved to appendix (expanded instead)
+  - Experiment 5 not fully optimized grid search (only 1 config reported)
+  - Experiment 5 n=20 not increased to n=100-200 (review recommends)
+  - No decomposition of process vs observation error
+  - No 2D/3D bifurcation maps under parameter variation
+
+Practical Implementation:
+  - No "Implementation challenges" section added
+  - No monitoring cost analysis
+  - No guidance on estimating r, K, σ from data
+  - No compliance challenges discussion
+  - No recommendations using variables (all use numbers)
+
+Text & Presentation:
+  - Python/NumPy thanks phrase not deleted
+  - Figure 2 discrepancy not explicitly addressed in text
+  - Better terminology for "bifurcation" not adopted
+  - 90% catch example not replaced with realistic values
+  - Collapse risk gradual vs sharp discrepancy not resolved
+
+================================================================================
+CRITICAL GAPS (MUST HAVE FOR PUBLICATION)
+================================================================================
+
+Tier 1 - MUST FIX (blocks publication):
+
+1. CONFIDENCE INTERVALS: Key findings (E_10%, E_50%, E_90%) reported without CI.
+   Review states: "collapse risk estimates have ±5% confidence intervals"
+   Current state: Presented as point values without uncertainty
+
+2. BIFURCATION CHARACTERIZATION: REPORT_review_2 notes discrepancy between
+   text ("10-40%" collapse risk in E=105-270) and figure ("risk ≈ 0-5% up to E≈250")
+   Current state: Not addressed in verification report
+
+3. STATISTICAL FITTING: Formula presented as piecewise, not fitted logistic
+   Review recommends: P_collapse(E) = 1/(1+exp(-(E-E_50)/w)) with parameters
+   Current state: Piecewise definition with numerical thresholds
+
+4. E_SAFE METHODOLOGY: How was 105.56 calculated? Interpolated at 10% crossing?
+   Review question: "Need exact methodology for reproducibility"
+   Current state: Unclear
+
+Tier 2 - STRONGLY NEEDED (for credibility):
+
+1. PARAMETER SENSITIVITY: 2D/3D bifurcation maps under (r, σ) variation
+   Current: Only linear elasticity at one effort level
+
+2. LITERATURE INTEGRATION: Recent stochastic fisheries + critical transitions
+   Current: Minimal new citations
+
+3. ADAPTIVE SPACING CLARIFICATION: Uniform vs non-uniform sampling?
+   Current: Not specified in text
+
+Tier 3 - RECOMMENDED (for completeness):
+
+1. Gompertz model literature support
+2. Implementation challenges section
+3. Reproducibility details (random seed, Δt, pseudocode)
+4. 90% catch example replacement
+
+================================================================================
+RECOMMENDATIONS FOR NEXT STEPS
+================================================================================
+
+PRIORITY 1 (Required for publication):
+  1. Add confidence intervals to all key findings using bootstrap resampling
+  2. Resolve bifurcation discrepancy (gradual vs sharp) with explicit analysis
+  3. Fit logistic function to collapse_risk data with parameter estimates
+  4. Document E_safe methodology (10% crossing interpolation?) in text
+  5. Add parameter-specificity disclaimer to Abstract
+
+PRIORITY 2 (Strongly recommended):
+  1. Generate 2D bifurcation maps (r vs σ parameter space)
+  2. Add 5-10 recent citations on stochastic fisheries and critical transitions
+  3. Clarify adaptive spacing methodology (uniform or not?)
+  4. Increase Experiment 5 to n=100-200 and test multiple threshold configs
+  5. Clarify model recommendation (which is better: logistic or Gompertz?)
+
+PRIORITY 3 (Polish):
+  1. Add literature on Gompertz model in fisheries
+  2. Delete Python/NumPy acknowledgment
+  3. Add "Implementation Challenges" section
+  4. Replace 90% catch example with realistic simulation values
+  5. Add reproducibility appendix with random seed and algorithm pseudocode
+
+================================================================================
+FINAL ASSESSMENT
+================================================================================
+
+WHAT WAS ACCOMPLISHED (Task 7):
+  - Systematically presented all 8 experiments
+  - Embedded all 8 publication-quality figures
+  - Significantly increased computational rigor (26,100+ SDE integrations)
+  - Generated 3.5 MB comprehensive 20-page report
+  - Addressed IMMEDIATE critical issues (experiments 5-8 documentation)
+
+WHAT WAS NOT ACCOMPLISHED:
+  - Statistical refinement (no confidence intervals)
+  - Theory integration (minimal new literature)
+  - Methodological clarity (processes/assumptions not fully documented)
+  - Advanced sensitivity analysis (no 2D/3D parameter maps)
+  - Implementation guidance (no "how to use" for practitioners)
+
+PUBLICATION READINESS:
+  Current Status: ADVANCED DRAFT (B+/4.0) 
+  
+  For TIER 2 JOURNAL (Ecological Applications, Marine Ecology Progress Series):
+    Ready: 70% (needs Tier 1 items only)
+  
+  For TIER 1 JOURNAL (Ecology, Science, Nature):
+    Ready: 30% (needs Tier 1 + Tier 2 items)
+
+NEXT PHASE EFFORT ESTIMATE:
+  Tier 1 fixes: 20-30 hours (new experiments, statistical analysis)
+  Tier 2 improvements: 30-40 hours (literature review, sensitivity maps)
+  Tier 3 polish: 10-15 hours (documentation, writing)
+  
+  Total: 60-85 hours for publication-quality document
+
+================================================================================
+END OF COMPARISON REPORT
+================================================================================

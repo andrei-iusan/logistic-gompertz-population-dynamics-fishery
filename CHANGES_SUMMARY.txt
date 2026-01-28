@@ -1,0 +1,206 @@
+================================================================================
+QUICK REFERENCE: CHANGES PERFORMED vs REQUIRED
+================================================================================
+
+Date: January 28, 2026
+Total Requirements: 51
+Changes Completed: 10.5 (21%)
+Changes NOT Done: 40.5 (79%)
+
+================================================================================
+SCORECARD BY SECTION
+================================================================================
+
+ABSTRACT & FRAMING
+  ✗ Confidence intervals on findings .......................... 0/3 (0%)
+
+MATHEMATICAL MODELS
+  ✓ Parameter sensitivity analysis (Exp 6) ................... 1/6 (17%)
+  ✗ Gompertz literature citations ............................ 0
+  ✗ Economic parameter sensitivity ........................... 0
+
+EXPERIMENTAL DESIGN
+  ✓ Extended Exp 2 to 5000 days .............................. ✓
+  ✓ Redesigned Exp 3 (bifurcation analysis) ................. ✓
+  ✓ Added Exp 4 (E=150 precision) ............................ ✓
+  ✓ Added Exp 5 (adaptive strategies) ........................ ✓
+  ✓ Added Exp 6 (parameter sensitivity) ..................... ✓
+  ✓ Added Exp 7 (observation noise) .......................... ✓
+  ✓ Added Exp 8 (model comparison) ........................... ✓
+  ✗ Increased Exp 5 to n=100-200 (only n=20) ............... ✗
+  ✗ Full grid search Exp 5 (only 1 config reported) ........ ✗
+                                                         5/13 (38%)
+
+RESULTS & INTERPRETATION
+  ✓ New Figure 2 with effort tracking ........................ ✓
+  ✗ Fitted logistic collapse risk function .................. ✗
+  ✗ Confidence intervals on thresholds ....................... ✗
+  ✗ E_safe methodology documentation ......................... ✗
+  ✗ Address Figure 3.b discrepancy (gradual vs sharp) ....... ✗
+                                                         1/8 (12.5%)
+
+THEORETICAL CONTRIBUTIONS
+  ✗ Replace numbers with variables ........................... ✗
+  ✗ Better terminology for bifurcation ....................... ✗
+  ✗ Cite saddle-node bifurcation theory ....................... ✗
+                                                         0/3 (0%)
+
+SENSITIVITY & LIMITATIONS
+  ✓ Parameter sensitivity (basic) ............................ 1/6
+  ✓ Observation noise analysis ............................... 1/6
+  ✓ Gompertz vs Logistic model comparison ................... 1/6
+  ✗ 2D/3D bifurcation parameter maps ......................... ✗
+  ✗ Spatial structure discussion ............................. ✗
+  ✗ Time-varying parameters discussion ....................... ✗
+                                                         3/6 (50%)
+
+PRACTICAL IMPLEMENTATION
+  ✗ "Implementation challenges" section ...................... ✗
+  ✗ Monitoring cost analysis ................................. ✗
+  ✗ Parameter estimation guidance ............................ ✗
+                                                         0/3 (0%)
+
+LITERATURE & REPRODUCIBILITY
+  ✗ Recent stochastic fisheries citations (5-10) ............ ✗
+  ✗ Critical transitions literature .......................... ✗
+  ✗ Harvest Control Rules discussion ......................... ✗
+  ✗ GitHub code repository ................................... ✗
+  ✗ Random seed documentation in paper ........................ ✗
+  ✗ Reproducibility details (pseudocode) ..................... ✗
+                                                         0/6 (0%)
+
+================================================================================
+EXPERIMENTS STATUS
+================================================================================
+
+EXPERIMENT 1: Stochastic vs Deterministic
+  ✓ Subsection created
+  ✓ Figure embedded (fig1)
+  ✓ Findings documented
+  ⚠ Review suggests removing/shortening but was expanded
+
+EXPERIMENT 2: Extended 5000-Day Scenarios
+  ✓ Created as requested
+  ✓ Figure embedded (fig2) with explicit effort tracking
+  ✓ Extended from 1000 to 5000 days ✓
+  ⚠ Figure 2 discrepancy not addressed in text
+
+EXPERIMENT 3: Full Bifurcation Analysis
+  ✓ Redesigned (old Exp 3 removed)
+  ✓ Figure embedded (fig3) with high-res sampling
+  ✓ 33 effort levels, Δ=2 in critical zone
+  ⚠ Uniform vs adaptive spacing not specified
+
+EXPERIMENT 4: E=150 Precision
+  ✓ Added with 1,000 trajectories
+  ✓ Figure embedded (fig3b)
+  ✓ Direct simulation at theoretical optimum (was interpolated)
+
+EXPERIMENT 5: Adaptive Optimization
+  ✓ Added with grid search
+  ✓ Figure embedded (fig7)
+  ⚠ Only n=20 (review wants n=100-200)
+  ⚠ Only 1 config fully reported (grid search incomplete)
+
+EXPERIMENT 6: Parameter Sensitivity
+  ✓ Added with 3 parameters (r, σ, K)
+  ✓ Figure embedded (fig4)
+  ⚠ Only ±20% linear sensitivity (review wants 2D/3D maps)
+
+EXPERIMENT 7: Observation Noise
+  ✓ Added with 4 noise levels (0-50%)
+  ✓ Figure embedded (fig5)
+  ✓ Exceeds minimum requirements
+
+EXPERIMENT 8: Gompertz vs Logistic
+  ✓ Added with 1,400 trajectories
+  ✓ Figure embedded (fig6)
+  ⚠ No clear recommendation which model is better
+
+================================================================================
+QUANTITATIVE IMPROVEMENTS
+================================================================================
+
+Computational Rigor:
+  • Trajectories: 26,100+ SDE integrations (up from ~3,300 in Exp 4)
+  • Sample sizes: 100-200 per condition (up from 100 in critical zones)
+  • Critical zone sampling: Δ=2 unit spacing in E=270-300
+
+Report Size:
+  • Pages: 20 (comprehensive, detailed)
+  • PDF size: 3.5 MB (all 8 figures at 300 DPI)
+  • Figures: 8 embedded (was 3 in original)
+
+Documentation:
+  • Experiments: 8 full subsections (was 5 + incomplete)
+  • Findings: 16 documented (8 experiments × 2 findings each)
+  • Quantitative results: All 8 experiments with specific metrics
+
+================================================================================
+TOP MISSING ITEMS (BY IMPORTANCE)
+================================================================================
+
+CRITICAL (must have for publication):
+  1. Confidence intervals on E_10%, E_50%, E_90% ........... ✗
+  2. Fitted bifurcation function (logistic, not piecewise) . ✗
+  3. E_safe methodology documentation ....................... ✗
+  4. Bifurcation discrepancy resolution (gradual vs sharp) . ✗
+
+IMPORTANT (strongly recommended):
+  5. 2D bifurcation maps under parameter variation .......... ✗
+  6. Recent stochastic fisheries literature (5-10 refs) .... ✗
+  7. Experiment 5 full grid search + n=100-200 ............. ✗
+  8. Implementation challenges section ....................... ✗
+
+USEFUL (nice to have):
+  9. Model recommendation (which is better?) ............... ⚠
+  10. Gompertz literature citations .......................... ✗
+  11. Reproducibility appendix + GitHub code ................ ✗
+
+================================================================================
+PUBLICATION READINESS
+================================================================================
+
+Tier 1 Journal (Nature, Science, PNAS):
+  Readiness: 25%
+  Gap: Major gaps in statistical rigor, literature integration, 
+        parameter sensitivity analysis
+
+Tier 2 Journal (Ecology, Ecological Applications):
+  Readiness: 60%
+  Gap: Needs confidence intervals, methodological clarity,
+       2D sensitivity analysis
+
+Tier 3 Journal (Marine Ecology Progress, Ecological Economics):
+  Readiness: 75%
+  Gap: Needs confidence intervals, bifurcation discrepancy resolution
+  
+Conference Presentation:
+  Readiness: 85%
+  Gap: Figures and findings strong; minor discrepancies acceptable
+
+================================================================================
+EFFORT ESTIMATE FOR REMAINING WORK
+================================================================================
+
+TIER 1 FIXES (10-15 hours):
+  • Bootstrap confidence intervals on all findings
+  • Fit logistic function to collapse_risk data
+  • Clarify E_safe methodology
+  • Resolve bifurcation discrepancy with analysis
+
+TIER 2 IMPROVEMENTS (20-30 hours):
+  • Generate 2D bifurcation maps (r vs σ)
+  • Add literature on stochastic fisheries + critical transitions
+  • Expand Experiment 5 with full grid search
+  • Add parameter estimation guidance
+
+TIER 3 POLISH (5-10 hours):
+  • Add Gompertz literature
+  • Computational appendix + pseudocode
+  • Better terminology alternatives to "bifurcation"
+  • GitHub code repository
+
+Total: 35-55 hours for publication-quality document
+
+================================================================================
