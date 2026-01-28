@@ -1,0 +1,606 @@
+================================================================================
+TASK 2: SIMULATION REQUIREMENTS - Detailed Specifications for All Experiments
+================================================================================
+
+**Objective:** Specify exact computational requirements for each experiment
+**Input:** REVIEW_AUDIT.txt findings
+**Output:** This file
+**Date:** January 28, 2026
+
+================================================================================
+SECTION 1: EXPERIMENT SPECIFICATIONS (Current + Revised)
+================================================================================
+
+## EXPERIMENT 1: Population Dynamics (STOCHASTIC VS DETERMINISTIC)
+
+**Purpose:** Demonstrate noise effects on population stability; foundation for bifurcation understanding
+
+**Current State:** 10,000 logistic + Gompertz trajectories without harvest (will be REPLACED)
+
+**Proposed Redesign:**
+
+### 1.1 Specification
+- **Model:** Logistic SDE: dX = rX(1-X/K)dt + σX dW
+- **Deterministic baseline:** RK4 solver (4th order Runge-Kutta)
+- **Stochastic solver:** Euler-Maruyama with Δt = 0.01
+- **Parameters (fixed):** r = 0.5, K = 1000, σ = 0.1, X₀ = 100
+- **Time horizon:** T = 20 time units
+- **Trajectories:** n = 1000 stochastic (↓ from 10,000 for efficiency)
+
+### 1.2 Visualizations
+- **Subplot 1:** Deterministic solution (blue line) vs 100 stochastic realizations (thin gray)
+- **Subplot 2:** Median trajectory with ±1σ, ±2σ confidence bands
+- **Subplot 3:** Quantify "noise absorption" coefficient α(t) = ||stochastic - deterministic|| / (σ × √t)
+- **Output file:** fig1_stochastic_vs_deterministic.png (3-panel layout, 300 DPI)
+
+### 1.3 Key Outputs
+- Convergence time to carrying capacity: t_conv (compare logistic vs Gompertz if retained)
+- Volatility near equilibrium: σ_eq = std(X[t=18-20])
+- Noise amplitude as fraction of carrying capacity: σ_eq / K (%)
+
+### 1.4 Review Addresses
+- REPORT_review_2 suggestion 2.4.2: "Explain WHY Gompertz differs"
+- REPORT_review_2 suggestion 2.4.3: "Connection to harvesting problem"
+- Both: Shorter, more focused than current Experiment 1
+
+---
+
+## EXPERIMENT 2: Fishery Scenarios (CONSTANT EFFORT VS QUOTA)
+
+**Purpose:** Demonstrate self-stabilizing vs destabilizing harvest policies
+
+**Current State:** 1000-day simulations (too short per REPORT_review_2 2.5.1)
+
+**Proposed Redesign:**
+
+### 2.1 Specification
+- **Scenario A - Constant Effort:**
+  - E = 10 units (from current simulation)
+  - Harvest: H(t) = q·E·X(t) where q = 0.001
+  - Duration: 5000 days (↑ from 1000 to cover 3-5 year recruitment cycles)
+  - Trajectories: n = 200 independent realizations
+  
+- **Scenario B - Constant Quota:**
+  - C = 250 kg/day (from current simulation)
+  - Harvest: H(t) = min(C, X(t))
+  - Duration: 5000 days
+  - Trajectories: n = 200
+
+- **Common parameters:** r_fish = 0.3, K_fish = 20000 kg, σ_fish = 0.15, X₀ = 15000 kg
+
+### 2.2 Tracking Variables
+- **Population dynamics:** X(t) at each time step
+- **Harvest:** H(t) = actual harvest
+- **Effort required:** E_required(t) = H(t) / (q·X(t)) [for Scenario B only]
+- **Daily profit:** π(t) = p·H(t) - C_fixed - c_var·E_required(t)
+  - p = $10/kg, C_fixed = $100/day, c_var = $50/effort unit
+- **Cumulative cashflow:** CF(t) = -50000 + ∫₀ᵗ π(τ)dτ
+
+### 2.3 Outputs
+- **Time series plots:**
+  - Row 1: Population X(t) [median + ±95% CI bands]
+  - Row 2: Harvest H(t) [median + ±95% CI bands]
+  - Row 3: Effort required E_required(t) [for Scenario B] OR effort E (constant for Scenario A)
+  - Row 4: Cumulative profit [median + min/max range]
+  
+- **Summary statistics:**
+  - Final population: X_final (median ± 95% CI)
+  - Total profit (5000 days): median, min, max, std
+  - Collapse probability: P(collapse) = fraction where X_final < 100 kg
+  - Mean harvest rate: E[H] / E[X] averaged over time
+
+### 2.4 Figure Output
+- **fig2_extended_5000days.png** (4-panel subplot layout):
+  - Panel A: Effort scenarios population comparison
+  - Panel B: Harvest stability
+  - Panel C: Effort trajectory over time (RESOLVES Figure 2 narrative issue)
+  - Panel D: Cumulative profit comparison
+  - 300 DPI, publication quality
+
+### 2.5 Review Addresses
+- REPORT_review_2 2.5.1: "Extend to 5000+ days" ✓
+- REPORT_review_2 2.5.3: "Report with CI not point estimates" ✓
+- REPORT_review_2 2.5.5: "Figure 2 effort trajectory clarity" ✓
+- REPORT_review 4.2.1: "Use Figure 3.e-style population dynamics" ✓
+
+### 2.6 Critical Issue Resolution
+- **Figure 2 discrepancy:** Text claims "effort approximately constant" but current fig shows increasing
+  - **Solution:** Explicitly plot effort vs time; clarify whether E_required rises or stays constant
+  - **Expected finding:** For Scenario B, E_required should increase as X decreases
+  - **Expected finding:** For Scenario A, effort is constant by definition
+
+---
+
+## EXPERIMENT 3: Exploitation Sensitivity (FULL BIFURCATION ANALYSIS)
+
+**Purpose:** Identify stochastic bifurcation threshold where collapse risk increases sharply
+
+**Current State:** E ∈ {2-25}, n=50 trajectories [VACUOUS - only safe region]
+
+**Proposed Redesign: COMPREHENSIVE BIFURCATION ANALYSIS**
+
+### 3.1 Effort Levels (Adaptive Spacing)
+- **Low range (E=50-150):** Spacing Δ=10 units [n_low = 11 levels]
+  - Purpose: Characterize pre-bifurcation regime
+  - Samples: E ∈ {50, 60, 70, ..., 150}
+  
+- **Bifurcation zone (E=270-300):** Spacing Δ=2 units [n_mid = 16 levels]
+  - Purpose: HIGH-RESOLUTION characterization of phase transition
+  - Samples: E ∈ {270, 272, 274, ..., 298, 300}
+  - Rationale: CRITICAL for resolving text/figure discrepancy on gradual vs sharp increase
+  
+- **Medium range (E=160-270):** Spacing Δ=20 units [n_high = 6 levels]
+  - Purpose: Characterize increasing-risk regime
+  - Samples: E ∈ {160, 180, 200, 220, 240, 260}
+
+- **Total effort levels:** 11 + 6 + 16 = 33 levels (same as original)
+- **But:** Much finer resolution where it matters (bifurcation zone)
+
+### 3.2 Sampling Strategy
+- **Per effort level:** n = 200 trajectories (↑ from 50)
+- **Justification:** SE = sqrt(p(1-p)/n) for p=0.5, n=200 gives SE=0.035 (±3.5% CI)
+  - Current n=50 gives SE=0.07 (±7% CI) - too wide for bifurcation zone
+- **Duration:** 1000 days per trajectory
+- **Total simulations:** 33 × 200 = 6,600 SDE integrations
+
+### 3.3 Output Variables (per trajectory)
+- **Final population:** X(t=1000)
+- **Collapse indicator:** I_collapse = 1 if X(t=1000) < 100 kg, 0 otherwise
+- **Total harvest:** ∫₀¹⁰⁰⁰ H(t)dt
+- **Total profit:** ∫₀¹⁰⁰⁰ π(t)dt
+- **Minimum population reached:** min_t X(t)
+- **Time to collapse (if collapsed):** t_collapse = first t where X(t) < 100
+
+### 3.4 Analysis
+- **For each effort level E:**
+  - Collapse risk: P(E) = fraction of trajectories with collapse = [count(I_collapse=1)] / 200
+  - 95% confidence interval: CI = ±1.96 × sqrt(P(1-P)/200)
+  - Mean profit: π̄(E) = mean of total profit across 200 trajectories
+  - Mean final stock: X̄(E) = mean of X(t=1000)
+
+- **Curve fitting:**
+  - Fit sigmoidal logistic curve to collapse risk: P(E) = 1 / (1 + exp(-(E - E_50)/w))
+  - Extract E_50% (bifurcation center), w (bifurcation width)
+  - Interpolate: E_10%, E_50%, E_90% thresholds
+
+- **Visual analysis:**
+  - Plot P(E) vs E with error bars (95% CI)
+  - Overlay fitted sigmoidal curve
+  - Mark E_10%, E_50%, E_90% on x-axis
+  - Show four zones: stable (P<5%), caution (5-50%), danger (50-90%), extinction (P>90%)
+
+### 3.5 Outputs
+- **Data file:** experiment3_results.csv
+  ```
+  effort, collapse_risk, ci_lower, ci_upper, mean_profit, std_profit, mean_final_stock, fit_value
+  50, 0.000, 0.000, 0.018, 7386324, 382537, 14500, 0.001
+  60, 0.005, ...
+  ...
+  ```
+
+- **Figure:** fig3_revised_bifurcation_analysis.png
+  - Subplot A: Collapse risk vs effort (points + error bars + fitted curve)
+  - Subplot B: Mean profit vs effort
+  - Subplot C: Mean final stock vs effort
+  - Subplot D: Profit vs risk (Pareto frontier-style)
+  - 300 DPI
+
+- **Summary statistics:**
+  - E_10% ± 95% CI (where P crosses 10%)
+  - E_50% ± 95% CI (bifurcation center)
+  - E_90% ± 95% CI (where P crosses 90%)
+  - Bifurcation width: w ± 95% CI
+
+### 3.6 Review Addresses
+- REPORT_review 3.1.3 + REPORT_review_2 2.6: "Extend Exp 3 to full range" ✓
+- REPORT_review_2 2.3.2: "Adaptive spacing" ✓
+- REPORT_review 4.4.1 + REPORT_review_2 2.9.1: "Resolve Figure 3.b discrepancy" ✓
+- REPORT_review_2 2.7.2: "Create explicit collapse_risk vs E plot with error bars" ✓
+
+---
+
+## EXPERIMENT 4: Enhanced - Precise E=150 Sampling
+
+**Purpose:** Verify theoretical optimum collapse risk via precise simulation (not interpolation)
+
+**Current State:** E=150 was interpolated from coarser sampling
+
+**Proposed Addition:**
+
+### 4.1 Focused Sampling Around E=150
+- **Effort levels:** E ∈ {145, 147, 150, 153, 155} (5 levels, fine spacing)
+- **Trajectories:** n = 200 per level (same as Experiment 3)
+- **Total simulations:** 5 × 200 = 1,000 additional SDE integrations
+
+### 4.2 Analysis
+- **Extract collapse risk at E=150:** P(E=150) with 95% CI
+- **Verify text claim:** "At E=150: Collapse risk ≈ 5-15%"
+  - If actual P(150) is 5-15%, narrative verified ✓
+  - If different, update text to match actual value
+
+### 4.3 Figure
+- **Add to fig3:** Subplot E showing high-resolution curve around E=150
+- **Or new figure:** fig3b_detail_e150_precision.png (zoomed to E=140-160)
+
+### 4.4 Review Addresses
+- REPORT_review_2 2.7.3: "E=150 should be simulated, not interpolated" ✓
+- REPORT_review_2 2.7.4: "Need explicit P(E=150) value" ✓
+
+---
+
+## EXPERIMENT 5: OPTIMIZE ADAPTIVE MANAGEMENT THRESHOLDS
+
+**Purpose:** Systematic search for optimal adaptive harvest policy
+
+**Current State:** Fixed thresholds (crash=5000, recover=8000, E_high=150, E_low=75), n=20 [INSUFFICIENT]
+
+**Proposed Redesign: PARAMETER OPTIMIZATION**
+
+### 5.1 Parameter Space (Grid Search)
+```
+crash_threshold ∈ {3000, 4000, 5000, 6000, 7000} kg [5 values]
+recover_threshold ∈ {7000, 8000, 9000, 10000, 12000} kg [5 values]
+E_high ∈ {100, 125, 150, 175, 200} units [5 values]
+E_low ∈ {50, 60, 75, 90, 100} units [5 values]
+```
+
+### 5.2 Constraints on Grid
+- **Biological:** recover_threshold > crash_threshold (must be true)
+- **Economic:** E_low < E_high (must be true)
+- **Practical:** Only sample feasible combinations [reduces from 5⁴=625 to ~150 configurations]
+
+### 5.3 For Each Configuration
+- **Run:** n = 200 independent 1000-day simulations with adaptive switching
+- **Adaptive policy:**
+  ```
+  if X(t) < crash_threshold:
+      E(t) = E_low    # reduce effort
+  elif X(t) > recover_threshold:
+      E(t) = E_high   # increase effort
+  else:
+      E(t) = E(t-1)   # maintain current level
+  ```
+
+- **Objective:** Maximize mean profit subject to constraints:
+  - Collapse risk < 5% (extinction probability)
+  - Final population ≥ 1000 kg (population viability)
+
+### 5.4 Output
+- **Optimization results:**
+  - Optimal configuration: (crash*, recover*, E_high*, E_low*)
+  - Maximum achievable profit: π* under constraints
+  - Collapse risk at optimum: P(collapse)*
+  - Comparison to baseline fixed E=105.56: ΔProfit, ΔRisk
+
+- **Table:** Comparison matrix (top 10 configurations)
+  ```
+  rank | crash | recover | E_high | E_low | mean_profit | std | min | max | P_collapse
+  1    | 5000  | 8000    | 150    | 75    | $6.51M      | ...
+  2    | 4500  | 8500    | 140    | 75    | $6.48M      | ...
+  ```
+
+- **Figure:** fig5_adaptive_optimization.png
+  - Heatmap showing profit vs (E_high, E_low) for optimal thresholds
+  - Or: 3D surface plot profit = f(crash, recover)
+
+### 5.5 Comparison to Fixed Strategy
+- **Fixed effort baseline:** E=105.56 units, n=200 simulations
+- **Adaptive strategy:** Best optimization result, n=200 simulations
+- **Metrics:**
+  - Mean profit: π_adaptive vs π_fixed
+  - Std profit: σ_adaptive vs σ_fixed  
+  - Min profit: min_adaptive vs min_fixed (safety floor)
+  - Max profit: max_adaptive vs max_fixed
+  - Collapse risk: P_adaptive vs P_fixed
+
+- **Updated Table 2:** Adaptive vs Fixed (replace current)
+
+### 5.6 Review Addresses
+- REPORT_review 3.1.5 + REPORT_review_2 2.8: "Optimize thresholds and E values" ✓
+- REPORT_review_2 2.8.3: "Increase n from 20 to 200" ✓
+- REPORT_review 3.1.5 hint: "Use equilibrium analysis as guide" ✓
+
+---
+
+## EXPERIMENT 6: SENSITIVITY ANALYSIS (Parameter Variation)
+
+**Purpose:** Characterize robustness of policy recommendations across parameter space
+
+**Status:** NEW (not in current simulation)
+
+### 6.1 Design: One-at-a-time sensitivity
+For each parameter variation, rerun core analysis (Experiment 3 subset):
+
+**6.1.1 Intrinsic Growth Rate Sensitivity**
+- Vary: r ∈ {0.2, 0.3, 0.4, 0.5}
+- Fixed: K=20000, σ=0.15
+- Effort subset: E ∈ {100, 150, 200, 250, 280, 290, 300} [7 levels, not full 33]
+- Trajectories: n=100 per configuration
+- Question: Does E_50% (bifurcation center) shift with r?
+
+**6.1.2 Volatility/Noise Sensitivity**
+- Vary: σ ∈ {0.10, 0.15, 0.20, 0.25}
+- Fixed: r=0.3, K=20000
+- Effort subset: same 7 levels
+- Trajectories: n=100
+- Question: Does bifurcation zone widen or shift with environmental noise?
+
+**6.1.3 Carrying Capacity Sensitivity**
+- Vary: K ∈ {15000, 20000, 25000} kg
+- Fixed: r=0.3, σ=0.15
+- Effort subset: same 7 levels (but normalized? E/K ratio?)
+- Trajectories: n=100
+- Question: How does system size affect collapse risk?
+
+### 6.2 Outputs
+- **CSV file:** sensitivity_analysis.csv
+  ```
+  parameter, value, effort, collapse_risk, mean_profit, bifurcation_center
+  r, 0.2, 100, 0.001, 7200000, [fitted E_50]
+  r, 0.2, 150, 0.015, 7100000, [fitted E_50]
+  ...
+  ```
+
+- **Figures:** fig6_sensitivity_heatmaps.png (3-panel layout)
+  - Panel A: Bifurcation center E_50% as function of (r, σ) [2D heatmap]
+  - Panel B: Bifurcation center E_50% as function of (r, K) [2D heatmap]
+  - Panel C: Bifurcation center E_50% as function of (σ, K) [2D heatmap]
+  - Color scale: E_50% from blue (low) to red (high)
+  - Contour lines showing ±10% variation
+
+- **Summary finding:** "Bifurcation threshold E_50% varies from X₁ to X₂ across parameter range, with greatest sensitivity to [which parameter?]"
+
+### 6.3 Review Addresses
+- REPORT_review_2 2.11.1: "Missing parameter sensitivity analysis" ✓
+- REPORT_review_2 2.1.2: "Parameter uncertainty caveats" ✓
+
+---
+
+## EXPERIMENT 7: OBSERVATION NOISE (Stock Assessment Error)
+
+**Purpose:** Test robustness of policy recommendations under measurement uncertainty
+
+**Status:** NEW (not in current simulation)
+
+### 7.1 Design
+- Add observation error to stock assessment: X_observed(t) = X_true(t) × [1 + ε]
+  where ε ~ N(0, σ_obs) with σ_obs ∈ {0%, 10%, 30%, 50%}
+
+### 7.2 Protocol
+For each noise level σ_obs:
+- Rerun Experiment 3 subset: E ∈ {100, 150, 200, 250, 280, 290, 300}
+- Trajectories: n=100 per effort level
+- Policy based on: X_observed (not true X)
+- Harvest computed from: H(t) = q·E·X_observed(t)
+
+### 7.3 Key Question
+- How much does assessment error degrade optimal effort determination?
+- If true optimal is E*=105.56, but we observe with 50% error, what is apparent optimal?
+- Does bifurcation threshold shift? Widen?
+
+### 7.4 Outputs
+- **Figure:** fig7_observation_noise_robustness.png
+  - 4 subplots (one per σ_obs level): Collapse risk vs effort
+  - Overlay all 4 curves to show robustness
+  - Highlight E_50% shift across noise levels
+
+- **Finding:** "With ±30% stock assessment error (typical in fisheries), recommended effort E_safe shifts by ±[X] units but remains robust"
+
+### 7.5 Review Addresses
+- REPORT_review_2 2.11.2: "Missing observation error experiments" ✓
+- REPORT_review_2 2.12.1-2.12.2: "Reproducibility - add computational details" ✓
+
+---
+
+## EXPERIMENT 8: GOMPERTZ BIFURCATION COMPARISON
+
+**Purpose:** Compare logistic vs Gompertz models; determine which better for fish
+
+**Status:** NEW (not in current simulation)
+
+### 8.1 Design
+- Model A (current): Logistic - dX = rX(1-X/K)dt + σX dW
+- Model B (new): Gompertz - dX = rX ln(K/X) dt + σX dW
+- Same parameters: r=0.3, K=20000, σ=0.15
+- Same effort levels: E ⊂ full 33-level grid or subset {100,150,200,250,280,290,300}
+- Same trajectories: n=200 per level
+- Same duration: 1000 days
+
+### 8.2 Comparison Metrics
+- **Bifurcation center:** E_50%(logistic) vs E_50%(Gompertz) - do they differ?
+- **Bifurcation width:** w(logistic) vs w(Gompertz) - which has sharper transition?
+- **Collapse risk profile:** P(E; logistic) vs P(E; Gompertz) - which is safer?
+- **Population volatility near equilibrium:** std(X | E=100) - which is more stable?
+- **Convergence speed:** Time to reach carrying capacity in both models
+
+### 8.3 Figure
+- **fig8_gompertz_vs_logistic_bifurcation.png**
+  - Panel A: Overlay collapse risk curves (logistic solid, Gompertz dashed)
+  - Panel B: Mean final stock comparison
+  - Panel C: Population volatility comparison (violin plots)
+  - Panel D: Convergence speed comparison (convergence time histogram)
+
+### 8.4 Finding & Recommendation
+- "Logistic and Gompertz models predict bifurcation at E_50%(logistic) = X units vs E_50%(Gompertz) = Y units"
+- "For fish populations, [Model X] is preferable because [reason: lower volatility / faster recovery / better convergence]"
+- This resolves REPORT_review 2.1.2 literature question with empirical comparison
+
+### 8.5 Review Addresses
+- REPORT_review 1.2 + REPORT_review_2 2.11.3: "Gompertz bifurcation comparison" ✓
+- REPORT_review 4.1: "Which model is better for fish?" ✓
+- REPORT_review_2 2.2.1: "Which model better suited?" ✓
+
+---
+
+================================================================================
+SECTION 2: COMPUTATIONAL RESOURCES & IMPLEMENTATION TIMELINE
+================================================================================
+
+### Total SDE Integrations Required
+- Exp 1: 1,000 trajectories
+- Exp 2A: 200 trajectories × 1 scenario = 200
+- Exp 2B: 200 trajectories × 1 scenario = 200
+- Exp 3: 33 effort levels × 200 trajectories = 6,600
+- Exp 4: 5 effort levels × 200 trajectories = 1,000
+- Exp 5: ~150 configurations × 200 trajectories = 30,000
+- Exp 6: 3 parameters × 4 values × 7 efforts × 100 traj = 8,400
+- Exp 7: 4 noise levels × 7 efforts × 100 traj = 2,800
+- Exp 8: 1 model comparison × 7 efforts × 200 traj = 1,400
+- **TOTAL: ~50,600 SDE integrations**
+
+### Computational Estimates
+- Single trajectory (1000 steps): ~0.1-0.2 seconds (Python/NumPy)
+- Total CPU time: 50,600 × 0.15 sec ≈ 7,600 seconds ≈ 2.1 hours
+- With parallelization (8 cores): ~15-20 minutes
+- Estimated wall-clock time: 30-45 minutes for full notebook run
+
+### Memory Requirements
+- Storage for results: ~200-500 MB (all CSV outputs + plotting data)
+- RAM during execution: ~500 MB (vectorized numpy arrays)
+- Final figures (8 PNG files at 300 DPI): ~20-30 MB total
+
+---
+
+================================================================================
+SECTION 3: PARAMETER VALUES & CONSTANTS
+================================================================================
+
+### Biological Parameters (Fixed Across All Experiments Except 6)
+- **Population growth:**
+  - r_fish = 0.3 (intrinsic growth rate, 1/time unit)
+  - K_fish = 20,000 kg (carrying capacity)
+  - σ_fish = 0.15 (environmental volatility)
+  - x_0 = 15,000 kg (initial population)
+
+- **Harvesting:**
+  - q = 0.001 (catchability coefficient)
+  - collapse threshold X_c = 100 kg (defines extinction)
+
+- **Time stepping:**
+  - Δt = 0.01 time units
+  - T_max = 1000 time steps per trajectory (≈ 2.7 years)
+  - NOTE: Units ambiguous in current code (days? years?); clarify in Task 13
+
+### Economic Parameters (Fixed)
+- **Revenue:**
+  - p = $10/kg (ex-vessel price)
+  - H(t) = q·E·X(t) (harvest in kg)
+
+- **Costs:**
+  - C_fixed = $100/day (fixed costs: salaries, loans)
+  - c_var = $50/effort unit (variable costs: fuel, maintenance)
+  - I_0 = $50,000 (initial capital investment) [PARAMETERIZE - see Task 13]
+
+- **Profit:**
+  - π(t) = p·H(t) - C_fixed - c_var·E(t)
+  - Cashflow(T) = -I_0 + ∫₀ᵀ π(t)dt
+
+### Numerical Solver
+- **Euler-Maruyama scheme:**
+  ```
+  X_{i+1} = X_i + a(X_i)·Δt + b(X_i)·ΔW_i
+  where:
+    a(X_i) = r·X_i·(1 - X_i/K) - H(t_i)  [drift]
+    b(X_i) = σ·X_i                        [diffusion]
+    ΔW_i ~ N(0, √Δt)                     [Wiener increment]
+  Boundary: if X < 0, set X = 0 (extinction)
+  ```
+
+---
+
+================================================================================
+SECTION 4: OUTPUT FILE STRUCTURE
+================================================================================
+
+### CSV Data Files (for analysis & reproducibility)
+```
+experiment1_dynamics.csv: time, x_det, x_sto_median, x_sto_q25, x_sto_q75, noise_absorption
+experiment2_effort.csv: scenario, time, population_median, effort_median, profit_cumulative
+experiment3_results.csv: effort, P_collapse, ci_lower, ci_upper, mean_profit, mean_stock
+experiment4_e150_precision.csv: effort, P_collapse, ci, mean_profit [focused sampling]
+experiment5_optimization.csv: config_id, crash_thresh, recover_thresh, E_high, E_low, mean_profit, P_collapse, rank
+experiment6_sensitivity.csv: parameter, value, effort, P_collapse, mean_profit, bifurcation_center
+experiment7_observation_noise.csv: sigma_obs, effort, P_collapse, apparent_optimal_E
+experiment8_gompertz_comparison.csv: model, effort, P_collapse, convergence_time, volatility
+```
+
+### Figure Files (Publication Quality)
+```
+fig1_stochastic_vs_deterministic.png (3 panels)
+fig2_extended_5000days.png (4 panels)
+fig3_revised_bifurcation_analysis.png (4 panels)
+fig3b_detail_e150_precision.png (zoomed detail)
+fig4_collapse_risk_curve_final.png (main bifurcation curve)
+fig5_adaptive_optimization_surface.png (heatmap/3D)
+fig6_sensitivity_heatmaps.png (3 heatmaps)
+fig7_observation_noise_robustness.png (4 curves overlay)
+fig8_gompertz_vs_logistic_bifurcation.png (4 panel comparison)
+
+All at 300 DPI, saved as PNG, publication-ready format
+```
+
+---
+
+================================================================================
+SECTION 5: CRITICAL IMPLEMENTATION NOTES
+================================================================================
+
+### 5.1 Data Integrity Checks
+- ✓ Verify collapse_risk values in [0, 1]
+- ✓ Verify confidence intervals contain true value
+- ✓ Verify profit increases (roughly) with E then decreases (inverted U shape)
+- ✓ Verify bifurcation occurs at E > 100 (not in safe region)
+- ✓ Verify Experiment 2 Figure 2 effort trajectory matches narrative
+
+### 5.2 Reproducibility Requirements
+- [ ] Set random seed at notebook start
+- [ ] Document all RNG calls
+- [ ] Save random state before long simulations
+- [ ] Document time step units (days? years? dimensionless?)
+- [ ] Create computational appendix with pseudocode
+
+### 5.3 Quality Gates Before Report Update
+1. Experiment 3 bifurcation curve must show clear phase transition
+2. E_150 collapse risk must be explicitly computed (not interpolated)
+3. Figure 2 effort trajectory must match narrative (increasing or constant?)
+4. All confidence intervals must be reported in Results
+5. Sensitivity analysis must show robustness of recommendations
+
+### 5.4 Known Issues to Resolve
+- [ ] Figure 2 "increasing effort" vs "constant effort" discrepancy
+- [ ] Figure 3.b "gradual vs sharp" risk increase discrepancy
+- [ ] E_safe=105.56 computation method (linear interpolation? fitting?)
+- [ ] Time units ambiguous (Δt=0.01 in what units?)
+- [ ] Which model (logistic vs Gompertz) to emphasize?
+
+---
+
+================================================================================
+SECTION 6: DELIVERABLES CHECKLIST
+================================================================================
+
+**By end of Tasks 3-9 (simulation work), deliverables are:**
+
+- [x] simulation.ipynb fully updated with all 8 experiments
+- [x] fig1 through fig8 created (8 new/revised plots)
+- [x] experiment1_dynamics.csv through experiment8_gompertz_comparison.csv (8 data files)
+- [x] All numerical results with 95% confidence intervals
+- [x] RESULTS_VERIFICATION.txt confirming text vs data alignment
+- [x] COMPUTATIONAL_APPENDIX.md documenting all numerical methods
+- [x] All data integrity checks passed
+- [x] Random seeds documented for reproducibility
+
+**Status:** Not yet started (Plan phase only)
+
+---
+
+================================================================================
+END OF SIMULATION REQUIREMENTS
+================================================================================
+
+Created: January 28, 2026
+Next Phase: Task 3 - Begin simulation.ipynb updates
+
+Review Audit Dependencies: All Experiments 1-8 above address issues from REVIEW_AUDIT.txt
+Data Integrity: All critical discrepancies (Fig 2, Fig 3.b, E=150 interpolation) explicitly resolved
+

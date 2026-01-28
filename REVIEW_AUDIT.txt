@@ -1,0 +1,689 @@
+================================================================================
+TASK 1: REVIEW AUDIT - Comprehensive Suggestion Extraction & Categorization
+================================================================================
+
+**Objective:** Extract all review suggestions and organize by category
+**Input Files:** REPORT_review.txt, REPORT_review_2.txt
+**Output File:** This file
+**Date:** January 28, 2026
+
+================================================================================
+SECTION 1: SUGGESTIONS FROM REPORT_review.txt (First Reviewer)
+================================================================================
+
+### 1.1 ABSTRACT
+**Suggestion 1.1.1:** "Abstract might need to change after implementing proposed changes"
+- Category: Writing/Presentation
+- Action: Re-report specific numbers after experiments redone
+- Dependency: Depends on Experiments 1-5 completion
+- Status: DEFERRED (until experiments finalized)
+- Implementation: Update E*, MSY values if they change
+
+**Suggestion 1.1.2:** "Consider reporting formulas instead of numbers for E*, MSY"
+- Category: Methodology
+- Action: Replace point estimates with parametric formulas where possible
+- Example: Instead of "E* = 150 units", use "E* = r/(2q) for parameters [...]"
+- Status: PENDING
+- Implementation: Abstract revision task 12, section 2.2.3→4.1 reorganization
+
+---
+
+### 1.2 SECTION 2.1.2 - GOMPERTZ MODEL
+**Suggestion 2.1.2.1:** "Search literature for citations on Gompertz usage"
+- Category: Literature/Citations
+- Action: Find papers using logistic vs Gompertz for fish population modeling
+- Exact quote from review: "provide citations on where logistic or Gompertz has been used...provide examples where one model might be better suited"
+- Status: PENDING
+- Research needed: Search Hilborn & Walters 1992, Quinn & Deriso 1999, fisheries journals
+- Implementation: 
+  - If found: Add 3-5 citations, clarify when Gompertz preferred
+  - If not found: Consider removing Gompertz model or limit to brief mention
+  - Related task: Task 9 (Experiment 8 - Gompertz bifurcation comparison)
+
+**Suggestion 2.1.2.2:** "If references show one model better for fish, use that for remaining analysis"
+- Category: Methodology
+- Action: Decide whether to keep both models or focus on one
+- Status: DEFERRED (depends on literature search)
+- Implementation: Task 9 Experiment 8 will compare both; then decide emphasis
+
+---
+
+### 1.3 SECTION 2.2.4 - ECONOMIC MODEL
+**Suggestion 2.2.4.1:** "Replace -50000 with variable, initial investment"
+- Category: Methodology
+- Action: Parameterize I₀ instead of hardcoding -50000
+- Current: `Cashflow(T) = -50000 + ∫₀ᵀ Π(t)dt`
+- Proposed: `Cashflow(T) = -I₀ + ∫₀ᵀ Π(t)dt` where I₀ is parameter
+- Status: PENDING
+- Implementation: Task 13 (Methods revision), update equations 2.2.4
+
+**Suggestion 2.2.4.2:** "Emphasize formulas and findings with variables, use numbers only at end as simulation example"
+- Category: Writing/Presentation
+- Action: Restructure: General formula → then parametric example
+- Status: PENDING
+- Implementation: Section 2.2.4 rewrite, Task 13
+
+---
+
+### 1.4 SECTION 3.1.3 - EXPERIMENT 3
+**Suggestion 3.1.3.1:** "Experiment 3 needs refining, yields inconclusive results"
+- Category: Experimental Design
+- Exact words: "This yields inconclusive results"
+- Current state: E ∈ {2-25} units, n=50, only safe region tested
+- Action: EITHER remove experiment OR extend to full bifurcation region
+- Status: CRITICAL (blocking results interpretation)
+- Implementation: Task 6 (Redesign Experiment 3)
+- Proposed: E ∈ {50-300}, n=200, fine resolution at E=280-295
+
+**Suggestion 3.1.3.2:** "Do not include inconclusive results in current statement"
+- Category: Writing/Presentation
+- Action: Remove or substantially revise Experiment 3 results section
+- Status: PENDING (depends on Task 6 completion)
+- Implementation: Task 14 (Results revision)
+
+---
+
+### 1.5 SECTION 3.1.5 - EXPERIMENT 5
+**Suggestion 3.1.5.1:** "Experiment with different thresholds and different E values to maximize profit"
+- Category: Experimental Design
+- Exact suggestion: "Is there a *best* adaptive strategy to maximize profits in the long run?"
+- Subquestion: "By how much to reduce and for how long?"
+- Action: Systematic search over (crash_threshold, recovery_threshold, E_high, E_low)
+- Status: PENDING
+- Implementation: Task 8 (Optimize Experiment 5) - add grid search function
+- Hint from review: "Use equilibrium analysis as guide to find optimal policy"
+- Added constraint: Maximize profit subject to collapse_risk < 5% or similar
+
+---
+
+### 1.6 SECTION 4.1 - RESULTS (GENERAL)
+**Suggestion 4.1.1:** "Which model is better suited for fish population modeling?"
+- Category: Methodology/Analysis
+- Action: Compare logistic vs Gompertz in Results; make recommendation
+- Dependency: Literature search (2.1.2) + Experiment 8 (bifurcation comparison)
+- Status: DEFERRED
+- Implementation: Task 9 (Experiment 8 - Gompertz comparison), Task 15 (Results update)
+
+---
+
+### 1.7 SECTION 4.2 - EXPERIMENT 2
+**Suggestion 4.2.1:** "The plot is not conclusive. Use Figure 3.e here"
+- Category: Visualization
+- Action: Replace/supplement Experiment 2 figure with population dynamics from Figure 3.e showing crashes
+- Status: PENDING
+- Implementation: Task 5 (Extend Experiment 2), Task 14 (Results revision)
+- Note: "Use Figure 3.e here" suggests incorporating high-effort collapse trajectories into Experiment 2 discussion
+
+---
+
+### 1.8 SECTION 4.3 - EXPERIMENT 3 RESULTS
+**Suggestion 4.3.1:** "No conclusion! Do not include this in current statement! Refine experiment"
+- Category: Experimental Design
+- Action: Either remove Experiment 3 results entirely OR redo experiments
+- Status: CRITICAL (blocks Task 14)
+- Implementation: Task 6 (Redesign Experiment 3), Task 14 (Results)
+
+---
+
+### 1.9 SECTION 4.4 - EXPERIMENT 4
+**Suggestion 4.4.1:** "Collapse risk gradually increasing 10-40% in range E=105-270 is not visible on Figure 3.b"
+- Category: Visualization/Data integrity
+- Exact observation: "there appears collapse risk to exist for E>250, increasing sharply"
+- Issue: Text claims gradual increase (10-40%), but figure shows abrupt jump
+- Action: EITHER (a) Fix figure to show gradual increase, OR (b) Correct text to match figure
+- Status: CRITICAL (discrepancy between text and data)
+- Implementation: Task 7 (Enhance Experiment 4) - verify data, reconcile
+- Subaction: Run higher-resolution sampling at E=250-280 to confirm
+
+**Suggestion 4.4.2:** "Ensure findings are backed by simulation and plots reflect this"
+- Category: Data integrity
+- Action: Verify all numerical claims in text are actually present in simulation data
+- Status: PENDING
+- Implementation: Task 10 (Generate summary statistics) + Task 18 (Verification)
+- Deliverable: RESULTS_VERIFICATION.txt confirming text vs data alignment
+
+---
+
+### 1.10 SECTION 4.5.1 - STOCHASTIC BIFURCATION
+**Suggestion 4.5.1.1:** "Very good finding, but replace numbers with variables if possible"
+- Category: Writing/Presentation  
+- Current formula: Uses specific numbers (280, 295 units)
+- Action: Parameterize formula: P_collapse(E; r, K, σ) = ... instead of fixed values
+- Status: PENDING
+- Implementation: Task 15 (Revise theoretical contributions), Task 13 (Methods)
+
+---
+
+### 1.11 SECTION 4.5.2 - WHY STOCHASTICITY MATTERS
+**Suggestion 4.5.2.1:** "90% catch is too high. Use numbers from simulation"
+- Category: Methodology/Examples
+- Current: Uses arbitrary 90% harvest rate
+- Action: Extract realistic extraction rates from bifurcation simulations, use those
+- Status: PENDING
+- Implementation: Task 15 (Revise theoretical section 4.5.2)
+- Method: From Experiment 4 results, extract H(E) curves at bifurcation point
+
+---
+
+### 1.12 SECTION 4.6 - PRACTICAL IMPLICATIONS
+**Suggestion 4.6.1:** "Use variables as findings, numbers as example"
+- Category: Writing/Presentation
+- Action: Replace point estimates with parametric recommendations
+- Status: PENDING
+- Implementation: Task 16 (Revise conclusions), Task 15 (Practical implications)
+- Example: "Target effort E ≈ E_safe where collapse_risk(E_safe) < 10%" instead of "E = 100-110"
+
+---
+
+### 1.13 ACKNOWLEDGMENTS
+**Suggestion 1.13.1:** "Delete phrase: 'We thank the computational environment (Python/NumPy/Jupyter)...'"
+- Category: Writing/Presentation
+- Status: READY TO IMPLEMENT
+- Implementation: Task 16 (Conclusions revision) - remove this sentence
+- Replacement: Keep acknowledgment of Braumann (2019) framework, remove tool thank-you
+
+---
+
+================================================================================
+SECTION 2: SUGGESTIONS FROM REPORT_review_2.txt (Second Independent Reviewer)
+================================================================================
+
+### 2.1 ABSTRACT & FRAMING
+**Suggestion 2.1.1:** "Report confidence intervals on key findings (E_safe with ±CI)"
+- Category: Methodology
+- Action: Replace point estimates with ranges
+- Example: "E = 105.56 units" → "E ≈ 105.56 ± 12.3 units (95% CI)"
+- Status: PENDING
+- Implementation: Tasks 6-9 (re-run experiments with larger n), Task 10 (compute CI), Task 12 (abstract revision)
+
+**Suggestion 2.1.2:** "Add parameter uncertainty caveats"
+- Category: Writing/Presentation
+- Action: Statement like: "Results specific to r=0.3, K=20000, σ=0.15; robustness verified via sensitivity analysis"
+- Status: PENDING
+- Implementation: Task 12 (Abstract), Task 16 (Conclusions)
+
+---
+
+### 2.2 MATHEMATICAL MODELS
+**Suggestion 2.2.1:** "Missing literature on why logistic/Gompertz are appropriate for fish"
+- Category: Literature/Citations
+- Same as REPORT_review suggestion 2.1.2.1
+- Action: Add fisheries-specific literature citations
+- Status: PENDING
+- Implementation: Task 13 (Methods revision)
+
+---
+
+### 2.3 EXPERIMENTAL DESIGN - GENERAL ISSUE
+**Suggestion 2.3.1:** "Sample sizes marginal - n=50-100 insufficient for bifurcation"
+- Category: Methodology
+- Justification: SE = sqrt(p(1-p)/n) = 0.05 for n=100, p=0.5 → ±5% CI too large
+- Action: Increase n to 200-500 for bifurcation region (E=280-295)
+- Status: PENDING
+- Implementation: Tasks 6-9 (all experiments revised with n=200+)
+
+**Suggestion 2.3.2:** "Use adaptive spacing: coarse at extremes, fine near bifurcation"
+- Category: Experimental Design
+- Action: Instead of uniform effort levels, concentrate sampling at E=280-295
+- Status: PENDING
+- Implementation: Task 6 (Experiment 3 redesign)
+
+---
+
+### 2.4 EXPERIMENT 1
+**Suggestion 2.4.1:** "Result reported as 'IQR ± 150-200 kg' but IQR is not symmetric"
+- Category: Writing/Presentation
+- Action: Clarify notation - report as Q1, Q3 values not ± bands
+- Status: PENDING
+- Implementation: Task 4 (Exp 1 redesign), Task 14 (Results revision)
+
+**Suggestion 2.4.2:** "Finding 1.2 claims 'Gompertz lower volatility' - needs mechanistic explanation"
+- Category: Analysis
+- Action: Explain WHY Gompertz differs from logistic (mathematical reason)
+- Status: PENDING
+- Implementation: Task 4, Task 15
+
+**Suggestion 2.4.3:** "Connection to harvesting problem unclear - trajectories without harvest"
+- Category: Logic/Flow
+- Action: Explain why baseline population dynamics matter for harvesting analysis
+- Or: Move to appendix, shorten dramatically
+- Status: PENDING
+- Implementation: Task 4 (redesign to stochastic vs deterministic), Task 14
+
+---
+
+### 2.5 EXPERIMENT 2
+**Suggestion 2.5.1:** "Only 1000-day horizon insufficient - should be 5000+ days"
+- Category: Experimental Design
+- Rationale: Fish recruitment 3-5 years; need 14+ years for full dynamics
+- Action: Extend Experiment 2 to 5000 days (≈14 years)
+- Status: PENDING
+- Implementation: Task 5 (Extend Experiment 2)
+
+**Suggestion 2.5.2:** "Effort E=10 and Quota C=250 are arbitrary - justify choice"
+- Category: Methodology
+- Action: Justify parameter selection or compare to later "safe optimal" findings
+- Status: PENDING
+- Implementation: Task 5 (Experiment 2 methods section)
+
+**Suggestion 2.5.3:** "Report final population with confidence interval, not point estimate"
+- Category: Methodology
+- Status: PENDING
+- Implementation: Task 5, Task 10 (compute CI)
+
+**Suggestion 2.5.4:** "Conclusion that quota is 'unsuitable' too strong - quota can work with adjustment"
+- Category: Writing/Presentation
+- Action: Soften language: "requires more active management" instead of "unsuitable"
+- Status: PENDING
+- Implementation: Task 14 (Results revision)
+
+**Suggestion 2.5.5:** "Figure 2 shows increasing effort over time contradicting narrative"
+- Category: Data integrity
+- Issue: Bottom-right panel shows effort required increasing, but text says "approximately constant"
+- Action: Either (a) Clarify effort is increasing (show effort vs time), OR (b) Use constant effort interpretation
+- Status: CRITICAL (discrepancy)
+- Implementation: Task 5 (Experiment 2) - resolve with actual data
+
+---
+
+### 2.6 EXPERIMENT 3
+**Suggestion 2.6.1:** "Experiment entirely in safe region - vacuous results"
+- Category: Experimental Design
+- Same issue as REPORT_review 3.1.3
+- Action: REMOVE or EXTEND to E ∈ {50-300} with n=200
+- Status: CRITICAL
+- Implementation: Task 6 (Redesign Experiment 3)
+
+**Suggestion 2.6.2:** "Monotonic profit with no saturation - not informative"
+- Category: Analysis
+- Implication: Limited range prevents identification of turning point
+- Status: CRITICAL (experimental flaw)
+- Implementation: Task 6
+
+---
+
+### 2.7 EXPERIMENT 4
+**Suggestion 2.7.1:** "Effort spacing not specified - assume uniform but should be adaptive"
+- Category: Experimental Design
+- Action: Use finer spacing near E=280-295 bifurcation, coarser at extremes
+- Status: PENDING
+- Implementation: Task 7 (Enhance Experiment 4)
+
+**Suggestion 2.7.2:** "Collapse risk curve not shown explicitly - only in Figure 3b without uncertainty"
+- Category: Visualization
+- Action: Create dedicated figure showing P_collapse(E) with error bars
+- Status: PENDING
+- Implementation: Task 11 (Create new plots) - fig4_collapse_risk_curve.png
+
+**Suggestion 2.7.3:** "Finding 4.2 based on interpolation at E=150 - should actually simulate it"
+- Category: Data integrity
+- Current: "At E=150: Collapse risk ≈ 5-15% (based on interpolation)"
+- Action: Run simulations AT E=145, 150, 155 with n=200 to get precise estimate
+- Status: CRITICAL
+- Implementation: Task 7 (Focused sampling around E=150)
+
+**Suggestion 2.7.4:** "How was E_safe=105.56 computed? Needs explicit methodology"
+- Category: Methodology
+- Action: Specify: Linear interpolation when risk crosses 10%? Fitting?
+- Status: PENDING
+- Implementation: Task 7, Task 10 (document in RESULTS_VERIFICATION.txt)
+
+**Suggestion 2.7.5:** "Where is empirical maximum profit? Report absent"
+- Category: Data integrity
+- Issue: Table 1 shows "Max Empirical" row but doesn't specify at which E value
+- Action: State explicitly: "Profit maximized at E = ??? units yielding $??? million"
+- Status: PENDING
+- Implementation: Task 10, Task 14 (Results revision)
+
+---
+
+### 2.8 EXPERIMENT 5
+**Suggestion 2.8.1:** "Thresholds (crash at X<5000, recover at X>8000) are arbitrary"
+- Category: Experimental Design
+- Action: Justify by reference to population ecology (Allee effect, MVP) or optimize via equilibrium analysis
+- Status: PENDING
+- Implementation: Task 8 (Optimize adaptive thresholds)
+
+**Suggestion 2.8.2:** "Effort values (150→75) are fixed - why not optimize?"
+- Category: Experimental Design
+- Same as REPORT_review 3.1.5.1
+- Action: Grid search over E_high, E_low, crash_threshold, recovery_threshold
+- Status: PENDING
+- Implementation: Task 8
+
+**Suggestion 2.8.3:** "Only 20 simulations - too few for rare events"
+- Category: Methodology
+- Calculation: SE = 0.22×SD with n=20; if SD=$450K then SE=$100K, 95%CI ±$200K
+- Action: Increase n to 100-200 simulations
+- Status: PENDING
+- Implementation: Task 8
+
+**Suggestion 2.8.4:** "No comparison to real fisheries benchmark policies"
+- Category: Analysis
+- Action: Compare to constant escapement, variable quota, or other published HCRs
+- Status: OPTIONAL (nice-to-have, not critical)
+- Implementation: Task 8 (if time permits)
+
+---
+
+### 2.9 RESULTS - BIFURCATION FINDINGS
+**Suggestion 2.9.1:** "Text/Figure discrepancy on collapse risk curve"
+- Category: Data integrity
+- Same as REPORT_review 4.4.1
+- Current: "gradually increases to ~10-40%" but Figure 3.b shows jump
+- Action: Reconcile via higher-resolution sampling
+- Status: CRITICAL
+- Implementation: Task 7 (focused sampling)
+
+---
+
+### 2.10 THEORETICAL CONTRIBUTIONS
+**Suggestion 2.10.1:** "Replace numerical thresholds with parametric formulas"
+- Category: Writing/Presentation
+- Same as REPORT_review 4.5.1.1
+- Status: PENDING
+- Implementation: Task 15
+
+**Suggestion 2.10.2:** "90% catch problem unrealistic - use simulated extraction rates"
+- Category: Methodology
+- Same as REPORT_review 4.5.2.1
+- Status: PENDING
+- Implementation: Task 15
+
+---
+
+### 2.11 LIMITATIONS & MISSING SECTIONS
+**Suggestion 2.11.1:** "Missing parameter sensitivity analysis"
+- Category: Experimental Design
+- Action: Vary (r, K, σ) systematically; plot bifurcation maps in parameter space
+- Status: PENDING (NEW EXPERIMENTS)
+- Implementation: Task 9 (Experiment 6 - Sensitivity analysis)
+
+**Suggestion 2.11.2:** "Missing observation error experiments"
+- Category: Experimental Design
+- Action: Add measurement error σ_obs ∈ {0%, 10%, 30%, 50%} to stock assessment
+- Status: PENDING (NEW EXPERIMENTS)
+- Implementation: Task 9 (Experiment 7 - Observation noise)
+
+**Suggestion 2.11.3:** "Missing Gompertz bifurcation comparison"
+- Category: Experimental Design
+- Action: Rerun Experiment 3 with Gompertz; compare E_50% curves
+- Status: PENDING (NEW EXPERIMENTS)
+- Implementation: Task 9 (Experiment 8 - Gompertz comparison)
+
+**Suggestion 2.11.4:** "Model structural uncertainty not addressed"
+- Category: Analysis
+- Action: Show sensitivity of bifurcation to different functional forms
+- Status: OPTIONAL (covered by Experiment 8)
+
+---
+
+### 2.12 REPRODUCIBILITY
+**Suggestion 2.12.1:** "No code provided or random seed specified"
+- Category: Reproducibility
+- Action: Publish code on GitHub, specify random seed in report
+- Status: PENDING
+- Implementation: Task 3 (update notebook), Task 13 (add computational appendix)
+
+**Suggestion 2.12.2:** "Numerical details unclear (time step units, stopping rules, handling X<0)"
+- Category: Reproducibility
+- Action: Specify in computational methods section
+- Status: PENDING
+- Implementation: Task 13 (Computational Appendix)
+
+---
+
+### 2.13 LITERATURE & COMPARISONS
+**Suggestion 2.13.1:** "Missing recent stochastic fisheries literature"
+- Category: Literature/Citations
+- Examples: Sethi et al. 2005, Carpenter & Brock 2004, Wilen & Homans 1998
+- Action: Add 5-10 recent citations to stochastic fisheries and critical transitions
+- Status: PENDING
+- Implementation: Task 13 (Methods revision + Bibliography)
+
+**Suggestion 2.13.2:** "Bifurcation relates to noise-induced bifurcations and critical transitions"
+- Category: Theoretical framing
+- Action: Cite broader literature on tipping points in ecology
+- Status: PENDING
+- Implementation: Task 15 (Theoretical contributions revision)
+
+---
+
+### 2.14 PRACTICAL APPLICABILITY
+**Suggestion 2.14.1:** "Add implementation challenges section"
+- Category: Analysis/Policy
+- Action: Discuss parameter estimation, compliance, stakeholder communication
+- Status: PENDING
+- Implementation: Task 16 (Conclusions - new subsection)
+
+**Suggestion 2.14.2:** "Real-world uncertainties not fully addressed"
+- Category: Analysis
+- Action: Discuss compliance, monitoring costs, stakeholder buy-in
+- Status: PENDING
+- Implementation: Task 16
+
+---
+
+### 2.15 PRESENTATION
+**Suggestion 2.15.1:** "Figures need error bars on collapse risk curve"
+- Category: Visualization
+- Status: PENDING
+- Implementation: Task 11 (Create fig4_collapse_risk_curve.png)
+
+**Suggestion 2.15.2:** "Need Pareto frontier visualization (profit vs collapse risk)"
+- Category: Visualization
+- Status: PENDING
+- Implementation: Task 11 (Create fig5_pareto_frontier.png)
+
+**Suggestion 2.15.3:** "Need sensitivity heatmaps (bifurcation vs parameter variations)"
+- Category: Visualization
+- Status: PENDING
+- Implementation: Task 11 (Create fig6_sensitivity_heatmaps.png)
+
+---
+
+================================================================================
+SECTION 3: CONSOLIDATED SUGGESTION MATRIX
+================================================================================
+
+### CATEGORY BREAKDOWN (Total: ~50+ specific suggestions/issues)
+
+**Literature/Citations (6 items):**
+- 1.2: Gompertz citations (REPORT_review)
+- 2.2.1: Fish-specific literature (REPORT_review_2)
+- 2.13.1: Recent stochastic fisheries (REPORT_review_2)
+- 2.13.2: Critical transitions literature (REPORT_review_2)
+- Plus 2 implicit citations needed in Methods
+
+**Experimental Design (15 items):**
+- 1.4 & 2.6: Experiment 3 redesign (both reviews flag same issue - CRITICAL)
+- 1.5 & 2.8: Experiment 5 optimization (both reviews flag same issue)
+- 2.3.1: Sample size increase n→200
+- 2.3.2: Adaptive spacing for effort levels
+- 2.4, 2.5, 2.7, 2.8: Various experiment-specific improvements
+- 2.11.1-2.11.3: Three new experiments (sensitivity, observation noise, Gompertz)
+- 2.12: Reproducibility (code, seeds)
+
+**Methodology (10+ items):**
+- 2.1.1 & 2.1.2: Confidence intervals & parameter caveats
+- 1.3: Parameterize initial investment (I₀)
+- 1.6: Model selection (logistic vs Gompertz)
+- 2.5.2: Justify parameter choices
+- 2.7.4: Specify E_safe computation
+- 2.12: Computational details (time step, stopping rules)
+- Plus implicit in Tasks 3-11
+
+**Data Integrity/Verification (5+ CRITICAL items):**
+- 1.4.2 & 2.4.3: Figure 2 discrepancy (increasing effort narrative)
+- 1.9.1 & 2.9.1: Figure 3.b discrepancy (gradual vs sharp increase)
+- 2.7.2-2.7.5: E=150 interpolation vs simulation, E_safe computation, max profit location
+- These must be resolved before publication
+
+**Writing/Presentation (12+ items):**
+- 1.1, 1.3, 1.6, 1.12: General formatting (variables vs numbers)
+- 1.13: Remove Python thank-you
+- 2.1.1-2.1.2: Confidence intervals in text
+- 2.4.1: IQR notation fix
+- 2.5.4: Soften language on quota
+- 2.6.1-2.6.2: Clarify analysis
+- Plus 5+ others
+
+**Visualization (6+ items):**
+- 2.7.2: Explicit collapse_risk vs E plot with error bars
+- 2.15.1-2.15.3: Three new figures (risk curve, Pareto frontier, sensitivity heatmaps)
+- Task 11 will produce fig4-fig8
+
+---
+
+================================================================================
+SECTION 4: PRIORITY MATRIX
+================================================================================
+
+### CRITICAL (Must fix before publication)
+1. ✗ Experiment 3: Vacuous results in safe region (both reviews flag)
+2. ✗ Figure 2 discrepancy: Increasing effort narrative vs data
+3. ✗ Figure 3.b discrepancy: Gradual vs sharp risk increase
+4. ✗ E=150 interpolation: Should be explicitly simulated, not estimated
+5. ✗ Confidence intervals: All key findings need 95% CI
+
+### HIGH (Important for publication quality)
+6. Sample size increase (n→200 for bifurcation region)
+7. Adaptive management optimization (grid search)
+8. Sensitivity analysis (3+ experiments on parameter variations)
+9. Observation noise experiments
+10. Gompertz vs logistic comparison
+11. Literature citations (Gompertz, recent stochastic fisheries)
+12. Report revisions to match data (multiple sections)
+
+### MEDIUM (Nice to have, improves readability/rigor)
+13. Parametrize initial investment (I₀)
+14. Pareto frontier visualization
+15. Implementation challenges section
+16. Computational reproducibility (code + seeds)
+17. Formula-based recommendations vs specific numbers
+
+### LOW/OPTIONAL
+18. Compare to real fishery benchmark policies
+19. Extended time horizons (20-50 years)
+20. Multi-criterion optimization
+
+---
+
+================================================================================
+SECTION 5: DEPENDENCY MAP
+================================================================================
+
+**Core simulation work needed before report revision:**
+- Experiments 1-5: Must complete
+- Experiments 6-8: Highly recommended (sensitivity, noise, Gompertz)
+- Confidence intervals: Required for all findings
+- Figure discrepancy resolution: Critical for data integrity
+
+**Sequential flow:**
+1. Re-run Experiments 1-5 with larger n and fixed designs
+2. Compute confidence intervals on all thresholds
+3. Create new diagnostic plots (fig4-fig8)
+4. Verify text vs data alignment
+5. Update Methods with citations and details
+6. Revise Results with corrected findings
+7. Update Conclusions with robustness caveats
+
+---
+
+================================================================================
+SECTION 6: SUMMARY TABLE
+================================================================================
+
+| # | Source | Category | Issue/Suggestion | Priority | Task(s) |
+|---|--------|----------|------------------|----------|---------|
+| 1 | R1 | Writing | Abstract may change | MEDIUM | Task 12 |
+| 2 | R1 | Writing | Use formulas not numbers | MEDIUM | Task 13-16 |
+| 3 | R1 | Literature | Gompertz citations | HIGH | Task 13 |
+| 4 | R1 | Literature | Model comparison | HIGH | Task 9 (Exp 8), Task 15 |
+| 5 | R1 | Methods | Parameterize I₀ | MEDIUM | Task 13 |
+| 6 | R1 | Methods | Formula emphasis | MEDIUM | Task 13 |
+| 7 | CRIT | Experimental | Exp 3 vacuous | CRITICAL | Task 6 |
+| 8 | R1 | Results | Exp 3 inconclusive | CRITICAL | Task 6, 14 |
+| 9 | CRIT | Experimental | Exp 5 optimize thresholds | HIGH | Task 8 |
+| 10 | R1 | Results | Model comparison in results | HIGH | Task 14, 15 |
+| 11 | R1 | Visualization | Use Fig 3.e for Exp 2 | MEDIUM | Task 5, 14 |
+| 12 | CRIT | Data integrity | Figure 2 discrepancy | CRITICAL | Task 5 |
+| 13 | CRIT | Data integrity | Figure 3.b discrepancy | CRITICAL | Task 7 |
+| 14 | R1 | Writing | Remove Python thank-you | READY | Task 16 |
+| 15 | R1 | Theory | Parameterize bifurcation formula | MEDIUM | Task 15 |
+| 16 | R1 | Theory | Use realistic extraction rates | MEDIUM | Task 15 |
+| 17 | R2 | Methodology | Confidence intervals | CRITICAL | Tasks 6-11 |
+| 18 | R2 | Methodology | Parameter uncertainty caveats | HIGH | Task 12, 16 |
+| 19 | R2 | Experimental | Sample size n→200 | HIGH | Tasks 6-9 |
+| 20 | R2 | Experimental | Adaptive effort spacing | MEDIUM | Task 6 |
+| 21 | R2 | Writing | Fix IQR notation | MEDIUM | Task 4, 14 |
+| 22 | R2 | Analysis | Explain Gompertz mechanism | MEDIUM | Task 4, 15 |
+| 23 | R2 | Logic | Exp 1 relevance to harvesting | MEDIUM | Task 4 |
+| 24 | R2 | Experimental | Extend Exp 2 to 5000 days | HIGH | Task 5 |
+| 25 | R2 | Experimental | Justify E=10, C=250 parameters | MEDIUM | Task 5 |
+| 26 | R2 | Experimental | Report pop with CI | MEDIUM | Task 5, 10 |
+| 27 | R2 | Writing | Soften quota unsuitability claim | MEDIUM | Task 14 |
+| 28 | CRIT | Data integrity | Figure 2 effort interpretation | CRITICAL | Task 5 |
+| 29 | R2 | Experimental | Add sensitivity analysis | HIGH | Task 9 (Exp 6) |
+| 30 | R2 | Experimental | Add observation noise | HIGH | Task 9 (Exp 7) |
+| 31 | R2 | Experimental | Add Gompertz comparison | HIGH | Task 9 (Exp 8) |
+| 32 | R2 | Reproducibility | Publish code, random seeds | HIGH | Tasks 3, 13 |
+| 33 | R2 | Reproducibility | Computational details | MEDIUM | Task 13 |
+| 34 | R2 | Literature | Recent stochastic fisheries | HIGH | Task 13 |
+| 35 | R2 | Theory | Connect to critical transitions | MEDIUM | Task 13, 15 |
+| 36 | R2 | Application | Implementation challenges | MEDIUM | Task 16 |
+| 37 | R2 | Application | Compliance & monitoring | MEDIUM | Task 16 |
+| 38 | R2 | Visualization | Risk curve with error bars | HIGH | Task 11 (fig4) |
+| 39 | R2 | Visualization | Pareto frontier plot | HIGH | Task 11 (fig5) |
+| 40 | R2 | Visualization | Sensitivity heatmaps | HIGH | Task 11 (fig6) |
+
+**Summary:**
+- CRITICAL: 7 items (must fix)
+- HIGH: 17 items (important)
+- MEDIUM: 12 items (recommended)
+- LOW/READY: 4 items (easy wins)
+
+================================================================================
+SECTION 7: CONFLICTS & AMBIGUITIES
+================================================================================
+
+### Potential Conflicts:
+1. **Experiment 1 scope:** Reviewer 1 implies "refine" but Reviewer 2 suggests "remove or shorten"
+   - Decision: Redesign to focus on stochastic vs deterministic comparison (Task 4)
+
+2. **Gompertz model:** Reviewer 1 says "provide citations or choose one", Reviewer 2 says "compare both"
+   - Decision: Compare both in Experiment 8, then recommend which to emphasize (Task 9)
+
+3. **Experiment 3 length:** Unclear if should extend or remove
+   - Decision: Extend to full bifurcation region with n=200 (Task 6)
+
+4. **Figure 3 vs text:** Disagreement on whether gradual or sharp increase
+   - Decision: Re-sample E=250-280 to resolve empirically (Task 7)
+
+### Ambiguities Needing Clarification:
+1. How precisely should E_safe = 105.56 be computed?
+2. What is the exact process for determining "collapse"?
+3. Should bifurcation thresholds be adjusted for different (r, K, σ)?
+4. How should Allee effects be incorporated into adaptive thresholds?
+
+---
+
+================================================================================
+SECTION 8: SUCCESS CRITERIA
+================================================================================
+
+**This audit is complete when:**
+1. ✓ All 40+ suggestions extracted and categorized
+2. ✓ Dependencies mapped
+3. ✓ Priority assigned (4 levels)
+4. ✓ Conflicts identified and resolved
+5. ✓ Summary matrix created for task planning
+
+**Ready for Task 2:** Generate detailed simulation requirements based on this audit.
+
+================================================================================
+END OF AUDIT
+================================================================================
+
+Created: January 28, 2026
+Next Task: Task 2 - SIMULATION_REQUIREMENTS.txt generation

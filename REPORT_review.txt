@@ -41,3 +41,5 @@ Use variables as findings, numbers as example.
 
 Acknowledgements
 delete the phrase: "We thank the computational environment (Python/NumPy/Jupyter) for enabling efficient Monte Carlo simulation." We do not thank Python for existing.
+
+Possibly find a better name for the "bifurcation phenomenon", maybe something like "critical collapse threshold", "Maximum harvest threshold", "Harvest population collapse threshold", something descriptive of the phenomenon.
