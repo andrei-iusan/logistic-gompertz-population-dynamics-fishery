@@ -1,0 +1,7 @@
+\beamer@sectionintoc {1}{Motivation \& Context}{3}{0}{1}
+\beamer@sectionintoc {2}{Mathematical Models}{5}{0}{2}
+\beamer@sectionintoc {3}{Methods \& Experiments}{8}{0}{3}
+\beamer@sectionintoc {4}{Key Results}{11}{0}{4}
+\beamer@sectionintoc {5}{Theoretical Insights}{18}{0}{5}
+\beamer@sectionintoc {6}{Management Recommendations}{21}{0}{6}
+\beamer@sectionintoc {7}{Conclusions}{24}{0}{7}

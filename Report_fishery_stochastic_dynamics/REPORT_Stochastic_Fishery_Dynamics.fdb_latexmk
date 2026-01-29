@@ -1,10 +1,10 @@
 # Fdb version 4
-["pdflatex"] 1769669602.99966 "/home/bv/Documents/study/Master PSFS/SDE/population-dynamics/Report_fishery_stochastic_dynamics/REPORT_Stochastic_Fishery_Dynamics.tex" "REPORT_Stochastic_Fishery_Dynamics.pdf" "REPORT_Stochastic_Fishery_Dynamics" 1769669614.54775 0
+["pdflatex"] 1769679066.86861 "/home/bv/Documents/study/Master PSFS/SDE/population-dynamics/Report_fishery_stochastic_dynamics/REPORT_Stochastic_Fishery_Dynamics.tex" "REPORT_Stochastic_Fishery_Dynamics.pdf" "REPORT_Stochastic_Fishery_Dynamics" 1769679076.85852 0
   "../plots/fig1_population_dynamics.png" 1769522995.46566 302467 b98aa8f2eb88859d94f3e817838b7e5d ""
   "../plots/fig2_fishery_scenarios.png" 1769522997.99771 877545 941ba9e5180fdf299a5dc116ecbda73d ""
   "../plots/fig3_comprehensive_analysis.png" 1769523039.28739 833629 19eb2e59171af483732957c1a690f0e2 ""
   "/etc/texmf/web2c/texmf.cnf" 1750843451.83605 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/bv/Documents/study/Master PSFS/SDE/population-dynamics/Report_fishery_stochastic_dynamics/REPORT_Stochastic_Fishery_Dynamics.tex" 1769669594.41047 38532 fb0643d00a514fca7c55338f69040756 ""
+  "/home/bv/Documents/study/Master PSFS/SDE/population-dynamics/Report_fishery_stochastic_dynamics/REPORT_Stochastic_Fishery_Dynamics.tex" 1769679066.07419 38334 53e6b9af480228e6123e6ac28e53a204 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -113,9 +113,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1768902568.4283 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1768902792 8214266 360f01868250c397fc945af0171eb99a ""
-  "REPORT_Stochastic_Fishery_Dynamics.aux" 1769669614.23686 12324 c6a3ca63114799779a244af64862e677 "pdflatex"
-  "REPORT_Stochastic_Fishery_Dynamics.out" 1769669614.23986 10056 486eda0d8b2847fe0e4444efaec0eb99 "pdflatex"
-  "REPORT_Stochastic_Fishery_Dynamics.tex" 1769669594.41047 38532 fb0643d00a514fca7c55338f69040756 ""
+  "REPORT_Stochastic_Fishery_Dynamics.aux" 1769679076.5824 12288 163615f7ebdad04110ad902dc3a5d01e "pdflatex"
+  "REPORT_Stochastic_Fishery_Dynamics.out" 1769679076.5844 10056 486eda0d8b2847fe0e4444efaec0eb99 "pdflatex"
+  "REPORT_Stochastic_Fishery_Dynamics.tex" 1769679066.07419 38334 53e6b9af480228e6123e6ac28e53a204 ""
   (generated)
   "REPORT_Stochastic_Fishery_Dynamics.aux"
   "REPORT_Stochastic_Fishery_Dynamics.log"

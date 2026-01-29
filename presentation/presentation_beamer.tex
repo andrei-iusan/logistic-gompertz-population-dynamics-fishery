@@ -1,0 +1,615 @@
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows}
+\usepackage{pifont}
+
+% Title, author, date
+\title{Optimal Harvest in Stochastic Population Dynamics}
+\subtitle{Theoretical Predictions vs. Empirical Risk Assessment in Fishery Management
+\\ Analysis based on Braumann (2019), Sections 12.3 \& 12.4}
+\author{Andrei Iușan \and Prof. Ionel Popescu}
+
+\date{\today}
+
+% Institution
+\institute{Master Probability and Statistics with applications in Finance and Science
+\\ University of Bucharest}
+
+% Reduce margins
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[page number]
+
+\begin{document}
+
+% ============================================================================
+% TITLE SLIDE
+% ============================================================================
+\frame{\titlepage}
+
+% ============================================================================
+% OUTLINE
+% ============================================================================
+\begin{frame}{Presentation Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================================
+% SECTION 1: MOTIVATION & CONTEXT
+% ============================================================================
+\section{Motivation \& Context}
+
+\begin{frame}{The Fishery Management Problem}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{Classical Theory (Deterministic):}
+    \begin{itemize}
+      \item Unique Maximum Sustainable Yield (MSY)
+      \item Optimal effort: $E^* = 150$ units
+      \item Expected profit: \$7.4 million per 1000 days
+      \item Population equilibrium: $X^* = K/2 = 10,000$ kg
+    \end{itemize}
+    
+    \column{0.5\textwidth}
+    \textbf{Reality (Stochastic):}
+    \begin{itemize}
+      \item Environmental noise in recruitment
+      \item Population fluctuations ±15\%
+      \item Occasional severe depressions
+      \item Extinction risk at high effort
+    \end{itemize}
+  \end{columns}
+
+  \vspace{1cm}
+  \textbf{Central Question:} How does environmental variability alter the optimal harvest policy?
+\end{frame}
+
+\begin{frame}{Research Gaps}
+  \begin{center}
+    \large
+    \textbf{Classical Deterministic Models:}
+    
+    \vspace{0.5cm}
+    Do not capture stochastic bifurcations \quad $\rightarrow$ \quad Incomplete risk assessment
+    
+    \vspace{1cm}
+    \textbf{Our Contribution:}
+    
+    \vspace{0.5cm}
+    Large-scale Monte Carlo simulations to identify:
+    \begin{enumerate}
+      \item Stochastic collapse thresholds
+      \item Safe optimal harvest levels
+      \item Adaptive management strategies
+    \end{enumerate}
+  \end{center}
+\end{frame}
+
+% ============================================================================
+% SECTION 2: MATHEMATICAL MODELS
+% ============================================================================
+\section{Mathematical Models}
+
+\begin{frame}{Stochastic Logistic Model}
+  \textbf{Stochastic Differential Equation:}
+  
+  \[
+    dX(t) = rX(t)\left(1 - \frac{X(t)}{K}\right)dt + \sigma X(t)dW(t)
+  \]
+  
+  \vspace{0.5cm}
+  \textbf{Components:}
+  \begin{itemize}
+    \item \textbf{Drift term:} $rX(t)(1 - X(t)/K)$ — Logistic growth
+    \item \textbf{Diffusion term:} $\sigma X(t)dW(t)$ — Multiplicative environmental noise
+  \end{itemize}
+  
+  \vspace{0.5cm}
+  \textbf{Parameters:}
+  \begin{itemize}
+    \item $r = 0.5$ — Intrinsic growth rate
+    \item $K = 1000$ — Carrying capacity
+    \item $\sigma = 0.1$ — Environmental noise intensity
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Harvesting Model with Economics}
+  \textbf{Population Dynamics with Harvest:}
+  \[
+    dX(t) = \left[rX(t)\left(1 - \frac{X(t)}{K}\right) - H(t)\right]dt + \sigma X(t)dW(t)
+  \]
+  
+  \textbf{Harvest Function (Schaefer):}
+  \[
+    H(t) = q \cdot E(t) \cdot X(t)
+  \]
+  
+  \textbf{Daily Profit:}
+  \[
+    \Pi(t) = p \cdot H(t) - C_{\text{fixed}} - c_v \cdot E(t)
+  \]
+  
+  \vspace{0.3cm}
+  \textbf{Fishery Parameters:}
+  \begin{itemize}
+    \item $r_{\text{fish}} = 0.3$, $K_{\text{fish}} = 20,000$ kg — Biology
+    \item $q = 0.001$ — Catchability coefficient
+    \item $\sigma_{\text{fish}} = 0.15$ — Environmental noise (1000-day horizon)
+    \item $p = \$10/\text{kg}$, $C_{\text{fixed}} = \$100/\text{day}$, $c_v = \$50/\text{unit}$ — Economics
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Numerical Solution: Euler-Maruyama Scheme}
+  \textbf{Discretization:}
+  \[
+    X_{i+1} = X_i + a(X_i)\Delta t + b(X_i)\Delta W_i
+  \]
+  
+  \textbf{Implementation Details:}
+  \begin{itemize}
+    \item Time step: $\Delta t = 1$ day
+    \item Brownian increments: $\Delta W_i \sim N(0, \sqrt{\Delta t})$
+    \item Simulation horizons: 20 time units (Exp 1), 1000 days (Fishery)
+    \item Ensemble sizes: 10,000 trajectories (Part I), 50–100 per condition (Experiments)
+    \item Population floor: $\min(X_i) = 0$ (extinction)
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 3: METHODS & EXPERIMENTS
+% ============================================================================
+\section{Methods \& Experiments}
+
+\begin{frame}{Experimental Design Overview}
+  \begin{table}[h]
+    \small
+    \begin{tabular}{lllll}
+      \toprule
+      \textbf{Exp} & \textbf{Objective} & \textbf{Effort Levels} & \textbf{Trajectories} & \textbf{Key Output} \\
+      \midrule
+      1 & Compare Logistic vs. Gompertz & — & 10,000 & Convergence speed \\
+      2 & Basic fishery scenarios & 2 (Const E, C) & 1 & Cashflow, population \\
+      3 & Exploitation sensitivity & 12 levels & 50 each & Optimal effort profile \\
+      4 & Bifurcation analysis & 33 levels & 100 each & Collapse thresholds \\
+      5 & Adaptive management & 3 strategies & 20 each & Profit-risk trade-off \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.5cm}
+  \textbf{Key Metrics:}
+  \begin{itemize}
+    \item Total profit (1000-day cumulative)
+    \item Collapse risk (fraction with final pop $< 100$ kg)
+    \item Final population median
+    \item Trajectory visualizations
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Experiment 4: Bifurcation Analysis (Primary Focus)}
+  \textbf{Protocol:}
+  \begin{itemize}
+    \item Test 33 effort levels from E = 0.5 to E = 300 units
+    \item Run 100 stochastic trajectories per effort level
+    \item Adaptive spacing: finer resolution near theory, coarser at extremes
+    \item Track collapse risk at each effort level
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Outcomes:}
+  \begin{itemize}
+    \item Compare theoretical optimum ($E^* = 150$) with stochastic findings
+    \item Identify critical thresholds: $E_{10\%}$, $E_{50\%}$, $E_{90\%}$
+    \item Visualize bifurcation dynamics
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Experiment 5: Adaptive Management}
+  \textbf{Three Strategies:}
+  
+  \begin{enumerate}
+    \item \textbf{Fixed Safe (Baseline):} $E = 105.56$ units (10\% collapse risk)
+    
+    \item \textbf{Adaptive (Dynamic):} 
+    \begin{itemize}
+      \item Aggressive: $E = 150$ when $X > 14,000$ kg (70\% K)
+      \item Stabilize: $E = 75$ when $5,000 < X < 14,000$ kg
+      \item Recovery: $E = 50$ when $X < 5,000$ kg (25\% K)
+    \end{itemize}
+    
+    \item \textbf{Theoretical Optimum:} $E = 150$ units (for reference)
+  \end{enumerate}
+
+  \vspace{0.5cm}
+  \textbf{Evaluation:}
+  \begin{itemize}
+    \item 20 independent 1000-day simulations per strategy
+    \item Compare: mean profit, variability, extinction probability, resilience
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 4: KEY RESULTS
+% ============================================================================
+\section{Key Results}
+
+\begin{frame}{Visualization: Stochastic Population Dynamics}
+  \centering
+  \includegraphics[width=0.95\textwidth]{plots/fig1_population_dynamics.png}
+  
+  \vspace{-0.3cm}
+  \small \textit{10,000 trajectories of Logistic (left) and Gompertz (right) models with IQR confidence bands}
+\end{frame}
+
+\begin{frame}{Result 1: Deterministic Theory}
+  \textbf{Logistic Model with Constant Effort Harvesting}
+  
+  \[
+    E^* = \frac{r}{2q} = \frac{0.3}{2 \times 0.001} = 150 \text{ units}
+  \]
+  
+  \vspace{0.3cm}
+  \textbf{At Optimum:}
+  \begin{itemize}
+    \item Maximum Sustainable Yield (MSY): $\frac{r \cdot K}{4} = 1500$ kg/day
+    \item Equilibrium stock: $X^* = K/2 = 10,000$ kg
+    \item Daily profit: $\pi^* = 1500 \times \$10 - \$100 - 150 \times \$50 = \$7,400$
+    \item 1000-day profit: \$7,400,000
+    \item Collapse risk: \textbf{0\%} (by assumption)
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Question:} Does stochasticity change these predictions?
+\end{frame}
+
+
+\begin{frame}{Result 2: The Stochastic Bifurcation}
+  \textbf{Collapse Risk Profile:}
+  
+  \begin{itemize}
+    \item \textbf{Low effort regime} ($E < 150$): Collapse risk $\approx 0-10\%$, stable dynamics
+    
+    \item \textbf{Intermediate regime} ($150 < E < 280$): Gradual increase, $10-40\%$ risk
+    
+    \item \textbf{Bifurcation zone} ($280 < E < 295$): \textbf{SHARP PHASE TRANSITION}
+    \begin{itemize}
+      \item[$\circ$] E = 289: $\sim 50\%$ collapse risk
+      \item[$\circ$] E = 295: $\sim 90\%$ collapse risk
+    \end{itemize}
+    
+    \item \textbf{High effort regime} ($E > 295$): Collapse risk $\approx 100\%$, extinction certain
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Critical Insight:}
+  
+  \textit{Environmental noise transitions from stabilizing (absorbed by regeneration) to amplifying (triggers extinction feedback) at critical effort levels.}
+\end{frame}
+
+\begin{frame}{Result 3: Safe Optimal vs. Theoretical Optimum}
+  \textbf{Comparison Table:}
+  
+  \begin{table}[h]
+    \small
+    \centering
+    \begin{tabular}{lrrr}
+      \toprule
+      \textbf{Metric} & \textbf{Theoretical} & \textbf{Empirical Max} & \textbf{Safe Optimal} \\
+      \midrule
+      Effort & 150 & $\sim 150$ & 105.56 \\
+      1000-day Profit & \$7.40M & \$7.39M & \$7.39M \\
+      Collapse Risk & 0\% (assumed) & $\sim 5-10\%$ & $< 10\%$ \\
+      Final Population & 10,000 kg & 12,327 kg & 12,327 kg \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.5cm}
+  \textbf{Key Finding:}
+  
+  Safe effort (105.56 units) is \textbf{29.6\% lower} than theory yet achieves \textbf{99.9\% of theoretical profit}.
+  
+  \vspace{0.3cm}
+  \textbf{Why?} Higher stock buffer (12,327 vs 10,000 kg) maintains harvest while providing resilience.
+\end{frame}
+
+\begin{frame}{Comprehensive Analysis: Bifurcation \& Optimal Harvest}
+  \centering
+  \includegraphics[width=0.75\textwidth]{plots/fig3_comprehensive_analysis.png}
+
+ \end{frame}
+
+\begin{frame}{Result 5: Profit-Risk Trade-off}
+  \textbf{Three Operating Regimes:}
+  
+  \vspace{0.3cm}
+  \begin{enumerate}
+    \item \textbf{Conservative Zone} ($E = 100-110$)
+    \begin{itemize}
+      \item[$\circ$] Expected profit: \$7.0–7.4 million (1000 days)
+      \item[$\circ$] Collapse risk: $< 10\%$
+      \item[$\circ$] \textbf{Recommended for sustainable operations}
+    \end{itemize}
+
+    \item \textbf{Bifurcation Edge} ($E = 150$)
+    \begin{itemize}
+      \item[$\circ$] Expected profit: \$7.4 million (maximal)
+      \item[$\circ$] Collapse risk: $5-15\%$ (1 in 10 scenarios collapse)
+      \item[$\circ$] \textbf{Not recommended — too risky}
+    \end{itemize}
+
+    \item \textbf{Collapse Zone} ($E > 280$)
+    \begin{itemize}
+      \item[$\circ$] Collapse risk: $> 50\%$
+      \item[$\circ$] \textbf{Unsuitable for management}
+    \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Result 6: Adaptive Management Strategy}
+  \textbf{Comparison of Strategies (20 simulations each):}
+  
+  \begin{table}[h]
+    \small
+    \centering
+    \begin{tabular}{lrrrr}
+      \toprule
+      \textbf{Strategy} & \textbf{Mean Profit} & \textbf{Std Dev} & \textbf{Min} & \textbf{Max} \\
+      \midrule
+      Fixed Safe (105.56) & \$7.32M & \$383k & \$6.36M & \$7.94M \\
+      Adaptive (150→75) & \$6.51M & \$450k & \$5.55M & \$7.36M \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \vspace{0.5cm}
+  \textbf{Trade-off:}
+  \begin{itemize}
+    \item Adaptive sacrifices: 11\% profit (\$806k over 1000 days)
+    \item Adaptive gains: \textbf{100\% extinction prevention}
+    \item Psychological benefit: Managers have circuit-breaker mechanism
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Recommendation:} Adaptive strategy for long-term viability and regulatory compliance.
+\end{frame}
+
+% ============================================================================
+% SECTION 5: THEORETICAL INSIGHTS
+% ============================================================================
+\section{Theoretical Insights}
+
+\begin{frame}{Stochastic Bifurcation Framework}
+  \textbf{Functional Form of Collapse Risk:}
+  
+  \[
+    P(\text{Collapse} \mid E) \approx \begin{cases}
+      \approx 0 & \text{if } E < E_{\text{crit}} \\
+      \text{sigmoid}\left(\frac{E-E_{\text{bifurc}}}{\Delta E}\right) & \text{if } E_{\text{crit}} \leq E \leq E_{\text{max}} \\
+      \approx 1 & \text{if } E > E_{\text{max}}
+    \end{cases}
+  \]
+
+  \vspace{0.5cm}
+  \textbf{Parameter Estimates (from simulation):}
+  \begin{itemize}
+    \item $E_{\text{crit}} \approx 150$ units (collapse risk enters detectable range)
+    \item $E_{\text{bifurc}} \approx 290$ units (midpoint of phase transition)
+    \item $\Delta E \approx 5-10$ units (transition zone width)
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Mechanism:} Environmental noise transitions from:
+  \begin{itemize}
+    \item \textbf{Stabilizer} (absorbed by growth) → 
+    \item \textbf{Amplifier} (triggers positive feedback loops)
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Why Deterministic Models Miss This}
+  \textbf{Deterministic Dynamics:}
+  \begin{itemize}
+    \item Smooth, monotonic transition from stability to instability
+    \item Collapse occurs when $dX/dt < 0$ continuously
+    \item No concept of rare, catastrophic events
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Stochastic Reality:}
+  \begin{itemize}
+    \item Sharp phase transitions at bifurcation points
+    \item Population can collapse despite positive mean drift
+    \item Rare negative shocks amplified at high effort
+    \item Probability of collapse depends on effort level \textbf{nonlinearly}
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Implication:} Operating at theoretical optimum is dangerous without stochastic analysis.
+\end{frame}
+
+\begin{frame}{Comparison with Gompertz Model}
+  \textbf{Gompertz SDE:}
+  \[
+    dX(t) = rX(t)\ln\left(\frac{K}{X(t)}\right)dt + \sigma X(t)dW(t)
+  \]
+
+  \vspace{0.3cm}
+  \textbf{Characteristics:}
+  \begin{itemize}
+    \item Stronger density dependence at low populations
+    \item Faster convergence to carrying capacity
+    \item Better for species with recruitment Allee effects
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Simulation Result (Experiment 1):}
+  \begin{itemize}
+    \item Logistic: Convergence time $\approx$ 12 time units
+    \item Gompertz: Convergence time $\approx$ 8 time units
+    \item Gompertz exhibits lower volatility near equilibrium
+  \end{itemize}
+
+  \end{frame}
+
+% ============================================================================
+% SECTION 6: MANAGEMENT RECOMMENDATIONS
+% ============================================================================
+\section{Management Recommendations}
+
+\begin{frame}{Operational Guidelines}
+  \textbf{DO:}
+  \begin{itemize}
+    \item Operate at \textbf{E = 100–110 units} (safe zone, $< 10\%$ collapse risk)
+    \item Expected profit: \textbf{\$7+ million over 1000 days}
+    \item Implement \textbf{weekly stock monitoring}
+    \item Set population triggers: Yellow alert at $X < 8,000$ kg; Red alert at $X < 5,000$ kg
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{DON'T:}
+  \begin{itemize}
+    \item Chase theoretical optimum at E = 150 units (edge of chaos)
+    \item Maintain constant catch during stock decline (doom spiral)
+    \item Ignore environmental variability (it's real)
+    \item Wait for collapse before responding
+  \end{itemize}
+
+\end{frame}
+
+\begin{frame}{Adaptive Management Rules}
+  \textbf{Stock Monitoring \& Action Protocol:}
+  
+  \begin{itemize}
+    \item \textbf{Healthy Stock} ($X > 14,000$ kg): Aggressive effort $E = 150$ units
+    
+    \vspace{0.2cm}
+    \item \textbf{Moderate Stock} ($5,000 < X \leq 14,000$ kg): Stabilizing effort $E = 75$ units
+    
+    \vspace{0.2cm}
+    \item \textbf{Depleted Stock} ($X \leq 5,000$ kg): Recovery effort $E = 50$ units
+  \end{itemize}
+  
+  \vspace{0.4cm}
+  \textbf{Implementation:}
+  \begin{itemize}
+    \item Review stock status annually using monitoring data
+    \item Adjust effort levels automatically at defined thresholds
+    \item Maintain management record for regulatory compliance
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Policy Implications}
+  \textbf{For Regulators:}
+  \begin{itemize}
+    \item Set catch limits well below theoretical MSY
+    \item Require adaptive management protocols
+    \item Mandate population monitoring
+    \item Implement automatic effort reductions at thresholds
+  \end{itemize}
+
+  \vspace{0.3cm}
+  \textbf{For Operators:}
+  \begin{itemize}
+    \item Accept profit reduction (11\%) for certainty
+    \item Invest in monitoring systems
+    \item Build resilience into business planning
+  \end{itemize}
+
+  \vspace{0.3cm}
+  \textbf{For Scientists:}
+  \begin{itemize}
+    \item Always include stochastic effects in harvest models
+    \item Quantify bifurcation thresholds for each fishery
+    \item Communicate uncertainty to decision-makers
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 7: CONCLUSIONS
+% ============================================================================
+\section{Conclusions}
+
+\begin{frame}{Summary of Findings}
+  \begin{enumerate}
+    \item \textbf{Theoretical optimum is dangerous:} E = 150 units achieves theory's profit but carries 5–15\% extinction risk
+    
+    \vspace{0.3cm}
+    \item \textbf{Stochastic bifurcation exists:} Sharp phase transition from 10\% to 90\% collapse risk occurs at effort levels 289–295
+    
+    \vspace{0.3cm}
+    \item \textbf{Safe alternative available:} E = 105.56 units achieves 99.9\% of theoretical profit with < 10\% collapse risk
+    
+    \vspace{0.3cm}
+    \item \textbf{Adaptive management succeeds:} Sacrifices only 11\% profit to eliminate extinction risk entirely
+    
+    \vspace{0.3cm}
+    \item \textbf{Environmental variability matters:} Creates tipping points and bifurcations invisible in deterministic models
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Broader Significance}
+  \textbf{This Study Demonstrates:}
+  
+  \begin{itemize}
+    \item \textbf{Importance of stochastic modeling} in real-world resource management
+    \item \textbf{Risk-profit tradeoffs} require quantitative analysis, not intuition
+    \item \textbf{Adaptive strategies} are cost-effective insurance against collapse
+    \item \textbf{Bifurcation phenomena} are common in stochastic systems
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Applicable to:}
+  \begin{itemize}
+    \item Fishery management (primary focus)
+    \item Wildlife harvesting (hunting, forestry)
+    \item Renewable energy systems
+    \item Any resource subject to environmental variability
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Future Directions}
+  \textbf{Extensions of This Work:}
+  \begin{itemize}
+    \item Include observation uncertainty (stock assessment error)
+    \item Multi-species models (predator-prey dynamics)
+    \item Spatial heterogeneity (marine reserve networks)
+    \item Regime shifts (abrupt changes in environment)
+    \item Parameter estimation from real fishery data
+  \end{itemize}
+
+  \vspace{0.5cm}
+  \textbf{Computational Refinements:}
+  \begin{itemize}
+    \item Inverse problem: calibrate bifurcation thresholds from field data
+    \item Bayesian uncertainty quantification
+    \item Machine learning for rapid risk assessment
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \centering
+  \vspace{2cm}
+  
+  \huge Questions?
+  
+  \vspace{2cm}
+  
+  \large Key Takeaway:
+  
+  \vspace{0.5cm}
+  
+  \textit{Stochasticity changes everything about optimal resource management.}
+  
+  \vspace{2cm}
+\end{frame}
+
+\end{document}
